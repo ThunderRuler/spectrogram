@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpectroGram chapters mock-up</title>
+<link rel="icon" href="../images/icon.png">
+<link rel="apple-touch-icon" href="../images/icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+.chapter { margin-top: 96px; text-align: center; }
+.chapter > h2 { margin: 0 0 20px; font-size: 34px; letter-spacing: -0.02em; }
+.chapter .shot { padding: 0; }
+.chapter .track { display: flex; transition: transform .55s cubic-bezier(.22,.8,.2,1); }
+.chapter .slides { overflow: hidden; }
+.chapter .track img { flex: 0 0 100%; }
+.tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tabs button { font: inherit; font-size: 16px; font-weight: 600; color: var(--muted); background: none; border: 1px solid rgba(128,128,128,.35); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: #000; background: #f5f5f7; border-color: #f5f5f7; }
+.subs p, .note { margin: 14px auto 0; min-height: 1.5em; color: var(--muted); max-width: 640px; }
+main p.promise { max-width: none; margin: 120px auto 0; text-align: center; padding: 0; color: var(--text); line-height: 1.02; letter-spacing: -0.03em; font-size: clamp(56px, 9vw, 88px); font-weight: 800; }
+.promise span { display: inline-block; padding: 0 .04em .06em; background: url(../images/viridis.jpg) 50% -180px / 600px auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cycle { margin-top: 64px; }
+main p.get { margin: 28px 0 72px; text-align: center; }
+.cycle .r { margin-top: 72px; }
+.cycle .slides { overflow: hidden; }
+.cycle .track { display: flex; height: 100%; transition: transform .7s cubic-bezier(.22,.8,.2,1); }
+.cycle .track img { flex: 0 0 100%; width: 100%; }
+.cycle .caps { overflow: hidden; }
+.cycle .ctrack { display: flex; transition: transform .7s cubic-bezier(.22,.8,.2,1); }
+.cycle .caps p { flex: 0 0 100%; margin: 0; color: var(--muted); }
+.cycle .caps strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 4px; }
+.cycle .dots { display: flex; justify-content: flex-start; gap: 8px; margin-top: 14px; }
+.cycle .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(128,128,128,.45); cursor: pointer; }
+.cycle .dots button[aria-current="true"] { background: var(--text); }
+@media (max-width: 700px) { .cycle .dots { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .cycle .track, .cycle .ctrack { transition: none; } }
+.tour p.note { margin: 36px auto 0; }
+.trio3 { display: flex; align-items: flex-end; width: min(1392px, calc(100vw - 16px)); margin-left: 50%; transform: translateX(-50%); }
+.trio3 img { flex: none; height: auto; }
+.trio3 img:nth-child(1) { width: 35.52%; margin-left: 0.75%; }
+.trio3 img:nth-child(2) { width: 14%; margin-left: 4.1%; }
+.trio3 img:nth-child(3) { width: 4.35%; margin-left: 0.9%; }
+.trio3 img:nth-child(4) { width: 23.4%; margin-left: 7.26%; }
+.specs { margin-top: 110px; }
+.specs .fgroup { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin: 0; padding: 22px 0; border-top: 1px solid rgba(128,128,128,.28); text-align: left; }
+.specs .fgroup h2 { margin: 0; font-size: 17px; }
+.specs .flist { display: block; margin: 0; padding: 0; }
+.specs .flist li { display: block; margin: 0 0 10px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.specs .flist strong { display: inline; font-size: 15px; }
+.specs .flist span { display: inline; font-size: 15px; margin-left: 6px; }
+@media (max-width: 700px) { .specs .fgroup { grid-template-columns: 1fr; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .chapter .track { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner">
+  <a class="brand" href="../"><img src="../images/icon.png" alt="">SpectroGram Studio</a>
+  <nav><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../support/">Support</a></nav>
+</div></header>
+
+<main>
+<div class="intro">
+<h1>SpectroGram Studio</h1>
+<p class="lead">An advanced sound recorder with a built-in spectrogram.</p>
+<p class="who">For professionals, enthusiasts, creators and students who need a recording or a quick spectrogram without special equipment.</p>
+</div>
+<div class="tour">
+<div class="rows cycle">
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="../images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="Isolate any sound"><img src="../images/slides-v2/find-meadowlark.jpg" width="2622" height="1206" alt="Find More Like This"><img src="../images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="../images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Pick out a sound</h2><div class="caps"><p><strong>Isolate any sound</strong>Select it on the spectrogram, then play or export it on its own.</p><p hidden><strong>Find More Like This</strong>Mark one sound and the app finds others like it. You choose which to keep.</p></div><div class="dots"><button type="button" aria-label="Isolate any sound" aria-current="true"></button><button type="button" aria-label="Find More Like This"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="../images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="Noise reduction"><img src="../images/slides-v2/hear.jpg" width="2622" height="1206" alt="Hear What You See"><img src="../images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="../images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Clean it up</h2><div class="caps"><p><strong>Noise reduction</strong>Learn the background noise and remove it.</p><p hidden><strong>Hear What You See</strong>Adjust the picture and you adjust the sound. What looks dark plays silent.</p></div><div class="dots"><button type="button" aria-label="Noise reduction" aria-current="true"></button><button type="button" aria-label="Hear What You See"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="../images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="Precise zoom"><img src="../images/slides-v2/6.jpg" width="2622" height="1206" alt="Spectrum"><img src="../images/slides-v2/notes-marsh.jpg" width="2622" height="1206" alt="Notes"><img src="../images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="../images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Look closer</h2><div class="caps"><p><strong>Precise zoom</strong>Time and pitch, on a linear, log or mel scale.</p><p hidden><strong>Spectrum</strong>The sound under the playhead as a graph, level with the picture.</p><p hidden><strong>Notes</strong>Pin one to a moment and a pitch.</p></div><div class="dots"><button type="button" aria-label="Precise zoom" aria-current="true"></button><button type="button" aria-label="Spectrum"></button><button type="button" aria-label="Notes"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="../images/slides-v2/import.jpg" width="2622" height="1206" alt="Imports most formats"><img src="../images/slides-v2/mics-apollo.jpg" width="2622" height="1206" alt="Multi-mic"><img src="../images/slides-v2/plugins.jpg" width="2622" height="1206" alt="Sensor plugins*"><img src="../images/slides-v2/import.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="../images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Bring more in</h2><div class="caps"><p><strong>Imports most formats</strong>WAV, MP3, M4A, FLAC, AIFF and video, from Files or Photos.</p><p hidden><strong>Multi-mic</strong>Record up to 8 tracks from compatible inputs.</p><p hidden><strong>Sensor plugins*</strong>Motion, air pressure and location, timed with the sound.</p></div><div class="dots"><button type="button" aria-label="Imports most formats" aria-current="true"></button><button type="button" aria-label="Multi-mic"></button><button type="button" aria-label="Sensor plugins*"></button></div></div></section>
+</div>
+<section class="chapter" id="every"><h2>Every device</h2><div class="trio3">
+<img src="../images/devices/mac.webp" width="1600" height="965" alt="SpectroGram on a MacBook Pro">
+<img src="../images/devices/iphone-landscape.webp" width="1400" height="679" alt="SpectroGram on iPhone">
+<img src="../images/devices/watch.webp" width="620" height="940" alt="SpectroGram on Apple Watch">
+<img src="../images/devices/ipad.webp" width="1100" height="783" alt="SpectroGram on iPad">
+</div><p class="note">iPhone, iPad, Mac and Apple Watch, with optional iCloud Sync.</p></section>
+</div>
+<div class="specs"><h2 class="all">Everything else</h2>
+<section class="fgroup"><h2>See sound</h2><ul class="flist"><li><strong>A live spectrogram</strong><span>Every recording drawn as time across, pitch up, loudness as color, at 120 Hz on ProMotion.</span></li><li><strong>Pinch to zoom time or pitch<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Sideways zooms time, up and down zooms pitch, diagonal zooms both. Two fingers pan.</span></li><li><strong>Sharp at every zoom</strong><span>Three analyses of each recording; the sharpest for the zoom is drawn, blended as you zoom.</span></li><li><strong>Sharpest In</strong><span>Choose Auto, Timing or Pitch when you want short clicks or fine harmonics.</span></li><li><strong>Linear, Log or Mel</strong><span>Three pitch scales, saved with each recording.</span></li><li><strong>Eight color maps</strong><span>Plus Black, Bright and Gamma, with one tap back to Auto.</span></li><li><strong>Ultrasonic recordings</strong><span>96 kHz and up get an extra, sharper layer for bat-like calls.</span></li><li><strong>Two-hour recordings</strong><span>Long files open and scroll at full frame rate with a fixed memory budget.</span></li><li><strong>Minimap</strong><span>Zoomed in, a small map shows where you are in the whole recording.</span></li><li><strong>Spectrum view</strong><span>The sound under the playhead as a graph, level with the picture.</span></li></ul></section>
+<section class="fgroup"><h2>Pick out a sound</h2><ul class="flist"><li><strong>Draw around it</strong><span>Rectangle, Range, Line through points, freehand Brush, and an Eraser.</span></li><li><strong>Hear it on its own</strong><span>Play only what you drew; everything else is taken away.</span></li><li><strong>Hear What You See</strong><span>Play exactly what the picture shows: what is dark is silent.</span></li><li><strong>Named, colored selections</strong><span>Rename, recolor, zoom to, share or delete each one from one panel.</span></li><li><strong>Several at once</strong><span>Choose many and play them in place or back to back.</span></li><li><strong>Trace Sound</strong><span>Follow a sound along its pitch automatically.</span></li><li><strong>Find More Like This</strong><span>Find every other place a chosen sound happens.</span></li><li><strong>Notes</strong><span>Pin a note to a moment and a pitch, or to a time alone.</span></li><li><strong>Scrub</strong><span>Drag the playhead to hear what is under your finger.</span></li><li><strong>Playback speed</strong><span>¼× to 2×, pitch kept. Lock the view to follow the playhead.</span></li><li><strong>Undo and Redo</strong><span>Every shape, note and change, step by step.</span></li><li><strong>Non-destructive</strong><span>The original file is never changed.</span></li></ul></section>
+<section class="fgroup"><h2>Clean it up</h2><ul class="flist"><li><strong>Learn Noise</strong><span>Mark a quiet stretch; that noise is taken out of the picture and the sound.</span></li><li><strong>Reference-mic cancellation</strong><span>With two mics, cancel what the second one hears from the first.</span></li><li><strong>Boost</strong><span>Up to +24 dB to hear quiet recordings, with a limiter. Exports stay untouched.</span></li></ul></section>
+<section class="fgroup"><h2>Record</h2><ul class="flist"><li><strong>One tap</strong><span>A live spectrogram of the last 8 seconds while you record, with a level meter.</span></li><li><strong>Choose the microphone<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Bottom, front or back mic, or a wired or USB one.</span></li><li><strong>Up to 8 tracks</strong><span>Multichannel interfaces and two-mic receivers keep every channel.</span></li><li><strong>Spatial Audio<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Record the built-in mics as first-order ambisonics.</span></li><li><strong>Never lose a take<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Recording survives calls, locking the screen and even a crash.</span></li><li><strong>Name it as you go</strong><span>Name the take before or while it records.</span></li><li><strong>Shortcuts, Siri and Control Center<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Start recording from anywhere, with a Live Activity on the Lock Screen and in the Dynamic Island.</span></li><li><strong>Apple Watch</strong><span>Record on your wrist; the take goes straight to your iPhone.</span></li><li><strong>Lossless</strong><span>Saved as Apple Lossless, up to an hour per take (10 minutes on Apple Watch).</span></li></ul></section>
+<section class="fgroup"><h2>Plugins</h2><ul class="flist"><li><strong>Acceleration<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Motion in x, y and z at 50 Hz, lined up with the sound.</span></li><li><strong>Air Pressure<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Pressure and relative altitude from the barometer.</span></li><li><strong>Location Track</strong><span>Your path, speed, heading and attitude, drawn on a map.</span></li><li><strong>Where it was made</strong><span>One coordinate saved in the file, if you turn it on.</span></li></ul></section>
+<section class="fgroup"><h2>Find sounds and words</h2><ul class="flist"><li><strong>Sound Labels</strong><span>On-device machine learning names the sounds in each recording.</span></li><li><strong>Transcripts<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Spoken words written out, on your device.</span></li><li><strong>Search</strong><span>Find recordings by name, by sound or by a word that was said.<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></span></li></ul></section>
+<section class="fgroup"><h2>Organize and share</h2><ul class="flist"><li><strong>Library</strong><span>Rows or large previews, each with its own picture.</span></li><li><strong>Groups<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>Drag one recording onto another to group them.</span></li><li><strong>Export</strong><span>Whole recordings or single selections, as files, in one go.</span></li><li><strong>Share a sound or a picture</strong><span>A selection as audio, or as an image in your colors.</span></li><li><strong>Import<a class="ast" href="../support/#depends" aria-label="Not available on all devices">*</a></strong><span>From Files or Photos; videos keep only their sound.</span></li><li><strong>Open in SpectroGram</strong><span>From Files, Mail or any app’s share sheet.</span></li><li><strong>iCloud Sync</strong><span>Optional, in your own iCloud. Edits show on your other devices as you make them.</span></li></ul></section>
+<section class="fgroup"><h2>Across your devices</h2><ul class="flist"><li><strong>iPhone, iPad and Mac</strong><span>One app, the same controls everywhere.</span></li><li><strong>A real Mac app</strong><span>Sidebar, menu bar, keyboard shortcuts, right-click and trackpad gestures.</span></li><li><strong>iPad with a keyboard</strong><span>Shortcuts, pointer, ⌘- and Shift-click, drag to select.</span></li><li><strong>Foldable iPhone</strong><span>Lays out for every posture and Split View.</span></li><li><strong>Light and dark</strong><span>Follows your system, or choose one.</span></li><li><strong>User Guide</strong><span>Built in, with animated illustrations.</span></li><li><strong>Private</strong><span>No accounts, ads, analytics or tracking. Nothing collected.</span></li></ul></section>
+<section class="fgroup"><h2>AI assistants</h2><ul class="flist"><li><strong>MCP on Mac</strong><span>Connect one to the Mac app.</span></li></ul></section>
+</div>
+<p class="promise"><span>Free<br>Forever</span></p>
+<p class="get"><span class="badge">Coming soon to the App Store</span></p>
+<p class="foot">* Not available on all devices. <a href="../support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 Mission Control audio from NASA.</p>
+</main>
+
+<footer>
+  <a href="../">SpectroGram</a><a href="../features/">Key Features</a><a href="../privacy/">Privacy Policy</a><a href="../support/">Support</a>
+  <p>© 2026 SpectroGram. This site uses no cookies and collects nothing.</p>
+</footer>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// One clock for the page: every 1.6 s it is the next row's turn, in page order, so rows
+// never swipe together and each one holds for 6.4 s, however the page was scrolled.
+const rows = [];
+document.querySelectorAll('.cycle .r').forEach(row => {
+  const track = row.querySelector('.track'), caps = [...row.querySelectorAll('.caps p')], dots = [...row.querySelectorAll('.dots button')];
+  const n = caps.length; let i = 0, seen = false, skip = false;
+  const ctrack = document.createElement('div'); ctrack.className = 'ctrack';
+  caps.forEach(p => { p.hidden = false; ctrack.append(p); });
+  const twin = caps[0].cloneNode(true); twin.setAttribute('aria-hidden', 'true'); ctrack.append(twin);
+  row.querySelector('.caps').append(ctrack);
+  const show = (k, animate = true) => {
+    [track, ctrack].forEach(t => { t.style.transition = animate ? '' : 'none'; t.style.transform = `translateX(${-100 * k}%)`; });
+    i = k % n;
+    caps.forEach((p, j) => p.setAttribute('aria-hidden', j !== i));
+    dots.forEach((d, j) => d.setAttribute('aria-current', j === i));
+  };
+  track.addEventListener('transitionend', () => { if (track.style.transform === `translateX(${-100 * n}%)`) show(0, false); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { show(j); skip = true; }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.6 }).observe(row);
+  rows.push(() => { if (skip) { skip = false; return; } if (seen && n > 1) show(i + 1); });
+});
+let turn = 0;
+// Nothing moves for the first 6 s after the page opens, so the reader can settle in.
+if (!still) setTimeout(() => setInterval(() => { rows[turn % rows.length](); turn++; }, 1600), 6000);
+</script>
+<script>
+const fill = document.querySelector('.promise span');
+if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const drift = () => fill.style.backgroundPosition = `50% ${-40 - 320 * Math.max(0, Math.min(1, fill.getBoundingClientRect().top / innerHeight))}px`;
+  addEventListener('scroll', drift, { passive: true }); addEventListener('resize', drift); drift();
+}
+</script>
+</body>
+</html>
