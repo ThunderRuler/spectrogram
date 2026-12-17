@@ -245,6 +245,22 @@
       cloud.style.setProperty('--lit', lit.toFixed(3));
     };
 
+    // In a tall window the iPad and Mac sit lower (--drop in the CSS): match the drawing's height
+    // in inches and keep each device's waves in the middle of its gap.
+    const room = { phone: 0, pad: 2.1, mac: 3.1 };
+    const fit = () => {
+      const inch = devices[0].node.offsetWidth / 5.906;
+      if (!inch) return;
+      const lift = Math.max(0, family.clientHeight / inch - 11.64);
+      sync.setAttribute('viewBox', `-8 0 16 ${(11.64 + lift).toFixed(3)}`);
+      devices.forEach(d => {
+        const shift = `translate(0 ${(Math.min(lift, room[d.id]) / 2).toFixed(3)})`;
+        d.up.concat(d.down).forEach(p => p.setAttribute('transform', shift));
+      });
+    };
+    fit();
+    new ResizeObserver(fit).observe(family);
+
     draw(step - 0.01);       // the still picture: iPhone lit, its changes on it
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let clock = slide, last = null, visible = false;   // start with the iPhone in place

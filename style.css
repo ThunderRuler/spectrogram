@@ -41,17 +41,20 @@ html.snap { scroll-snap-type: y mandatory; }
    (the Mac's base reaches 1.54 in past its screen). Bodies: Mac 14.984 x 9.04 in,
    iPhone 5.906 x 2.865, iPad 9.871 x 7.02. */
 .snap .trio.screen { max-width: none; padding: 76px 0 16px; display: flex; flex-direction: column; justify-content: center; }
-.family { --in: clamp(24px, min((100svh - 230px) / 11.64, 100vw / 15.6), 95px); position: relative; width: 100%; height: calc(11.64 * var(--in)); overflow: clip; }
-.dev { position: absolute; left: 50%; top: calc(7.12 * var(--in)); width: calc(var(--w) * var(--in)); transform: translate(calc(-50% + var(--slide, 0px)), -50%); }
+/* A window taller than the drawing needs (--lift: half the spare height, up to 3.1 in) moves the
+   iPad and the Mac down from the cloud, so each sits about as far below it as the iPhone does.
+   A wide window has no height to spare, so nothing changes there. */
+.family { --in: clamp(24px, min((100svh - 230px) / 11.64, 100vw / 15.6), 95px); --lift: clamp(0px, (100svh - 230px - 11.64 * var(--in)) / 2, 3.1 * var(--in)); position: relative; width: 100%; height: calc(11.64 * var(--in) + var(--lift)); overflow: clip; }
+.dev { position: absolute; left: 50%; top: calc(7.12 * var(--in) + var(--drop, 0px)); width: calc(var(--w) * var(--in)); transform: translate(calc(-50% + var(--slide, 0px)), -50%); }
 .dev img { display: block; width: 100%; height: auto; }
 .dev-phone { --w: 5.906; }
-.dev-pad { --w: 9.871; visibility: hidden; }
-.dev-mac { --w: 14.984; visibility: hidden; }
+.dev-pad { --w: 9.871; --drop: min(var(--lift), 2.1 * var(--in)); visibility: hidden; }
+.dev-mac { --w: 14.984; --drop: var(--lift); visibility: hidden; }
 .marks { position: absolute; inset: 0; width: 100%; height: 100%; font-weight: 600; }
 .marks .shape { fill-opacity: 0.16; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .marks .open { fill: none; stroke-width: 3px; }
 .marks .finger { fill: rgba(255, 255, 255, 0.35); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.sync { position: absolute; top: 0; left: calc(50% - 8 * var(--in)); width: calc(16 * var(--in)); height: calc(11.64 * var(--in)); overflow: visible; pointer-events: none; }
+.sync { position: absolute; top: 0; left: calc(50% - 8 * var(--in)); width: calc(16 * var(--in)); height: calc(11.64 * var(--in) + var(--lift)); overflow: visible; pointer-events: none; }
 .sync .waves path { fill: none; stroke: #fff; stroke-width: 0.045; stroke-linecap: round; opacity: 0; }
 .sync .cloud { --lit: 0; fill: none; stroke: color-mix(in srgb, #fff calc(40% + var(--lit) * 60%), #000); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(var(--lit) * 14px) rgba(255, 255, 255, calc(var(--lit) * 0.7))); }
 .fam-text { max-width: 560px; margin: 8px auto 0; padding: 0 20px; text-align: center; }
