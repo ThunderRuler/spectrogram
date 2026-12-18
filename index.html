@@ -9,273 +9,183 @@
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<style>
+.chapter { margin-top: 96px; text-align: center; }
+.chapter > h2 { margin: 0 0 20px; font-size: 34px; letter-spacing: -0.02em; }
+.chapter .shot { padding: 0; }
+.chapter .track { display: flex; transition: transform .55s cubic-bezier(.22,.8,.2,1); }
+.chapter .slides { overflow: hidden; }
+.chapter .track img { flex: 0 0 100%; }
+.tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tabs button { font: inherit; font-size: 16px; font-weight: 600; color: var(--muted); background: none; border: 1px solid rgba(128,128,128,.35); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: #000; background: #f5f5f7; border-color: #f5f5f7; }
+.subs p, .note { margin: 14px auto 0; min-height: 1.5em; color: var(--muted); max-width: 640px; }
+main p.promise { max-width: none; margin: 120px auto 0; text-align: center; padding: 0; color: var(--text); line-height: 1.02; letter-spacing: -0.03em; font-size: clamp(56px, 9vw, 88px); font-weight: 800; }
+.promise span { display: inline-block; padding: 0 .04em .06em; background: url(images/viridis.jpg) 50% -180px / 600px auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cycle { margin-top: 64px; }
+main p.get { margin: 28px 0 72px; text-align: center; }
+.cycle .r { margin-top: 72px; }
+.cycle .slides { overflow: hidden; }
+.cycle .track { display: flex; height: 100%; transition: transform .7s cubic-bezier(.22,.8,.2,1); }
+.cycle .track img { flex: 0 0 100%; width: 100%; }
+.cycle .caps { overflow: hidden; }
+.cycle .ctrack { display: flex; transition: transform .7s cubic-bezier(.22,.8,.2,1); }
+.cycle .caps p { flex: 0 0 100%; margin: 0; color: var(--muted); }
+.cycle .caps strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 4px; }
+.cycle .dots { display: flex; justify-content: flex-start; gap: 8px; margin-top: 14px; }
+.cycle .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(128,128,128,.45); cursor: pointer; }
+.cycle .dots button[aria-current="true"] { background: var(--text); }
+@media (max-width: 700px) { .cycle .dots { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .cycle .track, .cycle .ctrack { transition: none; } }
+.tour p.note { margin: 36px auto 0; }
+.trio3 { display: flex; align-items: flex-end; width: min(1392px, calc(100vw - 16px)); margin-left: 50%; transform: translateX(-50%); }
+.trio3 img { flex: none; height: auto; }
+.trio3 img:nth-child(1) { width: 35.52%; margin-left: 3.76%; }
+.trio3 img:nth-child(2) { width: 14%; margin-left: 4.1%; }
+.trio3 img:nth-child(3) { width: 4.35%; margin-left: 0.9%; }
+.trio3 img:nth-child(4) { width: 26.36%; margin-left: 7.26%; }
+.specs { margin-top: 110px; }
+.specs .fgroup { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin: 0; padding: 22px 0; border-top: 1px solid rgba(128,128,128,.28); text-align: left; }
+.specs .fgroup h2 { margin: 0; font-size: 17px; }
+.specs .flist { display: block; margin: 0; padding: 0; }
+.specs .flist li { display: block; margin: 0 0 10px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.specs .flist strong { display: inline; font-size: 15px; }
+.specs .flist span { display: inline; font-size: 15px; margin-left: 6px; }
+@media (max-width: 700px) { .specs .fgroup { grid-template-columns: 1fr; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .chapter .track { transition: none; } }
+
+html.snap { scroll-snap-type: y proximity; }
+.merged main { padding-top: 0; }
+#what { scroll-margin-top: 64px; }
+.merged .intro { padding-top: 96px; }
+.merged .intro h2 { font-size: 44px; letter-spacing: -0.02em; margin: 0; }
+
+/* "Every device": its own screen. The device row, the dark cloud behind it and the heading keep
+   one set of proportions at every window size: the row is as wide as the window allows, but
+   never so wide that the cloud and the caption run past the window's height. The page settles
+   on this screen as you scroll near it (proximity snap). */
+#every { --row: min(1392px, calc(100vw - 16px), calc((100svh - 170px) / 0.66)); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 76px 0 24px; scroll-snap-align: center; }
+.sky { position: relative; width: var(--row); margin: calc(var(--row) * 0.42) 0 0 calc(50% - var(--row) / 2); container-type: inline-size; }
+.sky .trio3 { position: relative; z-index: 2; width: 100%; margin-left: 0; transform: none; }
+/* MacBook Air 15", iPhone, Watch and iPads to scale; equal gaps from the Mac's screen; the opening
+   between the Mac's screen and the iPads is centered on the page. */
+.sky .trio3 img:nth-child(1) { width: 35.703%; margin-left: 0.73%; }
+.sky .trio3 img:nth-child(2) { width: 13.442%; margin-left: 4.326%; }
+.sky .trio3 img:nth-child(3) { width: 4.177%; margin-left: 0.864%; }
+.sky .trio3 img:nth-child(4) { width: 25.309%; margin-left: 6.947%; }
+.cloudbg { position: absolute; z-index: 0; left: 50%; bottom: -14cqw; width: 140cqw; transform: translateX(-50%); }
+/* Phone: a bigger cloud, so the heading and blurb stay on it (the light-mode cloud has a transparent background). */
+@media (max-width: 700px) { .cloudbg { width: 200cqw; bottom: -24cqw; } }
+/* The heading and a short line under it sit on the cloud, above the devices. */
+.skycopy { position: absolute; z-index: 1; left: 50%; bottom: 25.5cqw; transform: translateX(-50%); width: 92%; text-align: center; }
+.sky .skytext { margin: 0; white-space: nowrap; font-size: max(19px, 4.4cqw); line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; color: #f5f5f7; }
+.sky .skyblurb { max-width: 46cqw; margin: 1.1cqw auto 0; font-size: max(15px, 1.65cqw); line-height: 1.45; color: rgba(235, 235, 245, 0.85); }
+@media (max-width: 700px) { .sky .skyblurb { max-width: none; } }
+@media (max-width: 420px) { .sky .skytext { white-space: normal; } }
+#every .note { position: relative; z-index: 3; margin-top: 28px; font-size: 17px; }
+.specs { position: relative; z-index: 3; }
+body.merged { overflow-x: clip; }
+/* "What is it?": heading and subheading on the left, the paragraph on the right, tops aligned, lined up with the rows below. */
+.intro.split h2 { line-height: 1.05; }
+.intro.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; text-align: left; width: min(980px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
+.intro.split p { margin: 0; max-width: none; }
+.intro.split .lead { margin-top: 14px; color: var(--text); }
+.intro.split .who { font-size: 19px; line-height: 1.5; }
+@media (max-width: 700px) { .intro.split { grid-template-columns: 1fr; gap: 16px; text-align: center; } }
+/* "What people use it for": four equal tiles cut from real screenshots. */
+.uses { width: min(980px, calc(100vw - 32px)); margin: 72px 0 0 50%; transform: translateX(-50%); text-align: center; }
+.uses h2 { font-size: 28px; margin: 0 0 22px; }
+.ugrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ugrid figure { margin: 0; text-align: left; }
+.ugrid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+.ugrid figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.ugrid figcaption strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 2px; }
+@media (max-width: 700px) { .ugrid { grid-template-columns: 1fr 1fr; gap: 14px; } }
+</style></head>
+<body class="merged">
 <header class="bar"><div class="bar-inner">
   <a class="brand" href="./"><img src="images/icon.png" alt="">SpectroGram Studio</a>
-  <nav><a href="./" aria-current="page">Home</a><a href="features/">What is it?</a><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
+  <nav><a href="./" aria-current="page">Home</a><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
 </div></header>
-
 <section class="wrap hero screen">
   <img class="icon" src="images/icon.png" alt="SpectroGram app icon">
   <h1>SpectroGram Studio</h1>
   <span class="badge">Coming soon to the App Store</span>
-  <a class="whatis" href="features/">What is it?</a>
+  <a class="whatis" href="#what">What is it? ↓</a>
 </section>
-
-<figure class="shot screen">
-  <div class="device">
-  <div class="slides">
-  <picture class="slide on">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/1-small.jpg">
-    <img src="images/slides-v2/1.jpg" width="2622" height="1206" alt="The Prius recording in SpectroGram: four accelerations, each a bright engine note climbing and leveling off, its harmonics stacked above it.">
-  </picture>
-  <picture class="slide">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/2-small.jpg">
-    <img src="images/slides-v2/2.jpg" width="2622" height="1206" alt="The same recording with three selection boxes drawn around the engine note, its harmonics and the first rev." loading="lazy">
-  </picture>
-  <picture class="slide">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/3-small.jpg">
-    <img src="images/slides-v2/3.jpg" width="2622" height="1206" alt="Adds a line traced along the second pull and a range just after the first." loading="lazy">
-  </picture>
-  <picture class="slide">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/4-small.jpg">
-    <img src="images/slides-v2/4.jpg" width="2622" height="1206" alt="Fully worked: named selections and three notes pinned to the picture." loading="lazy">
-  </picture>
-  <picture class="slide">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/5-small.jpg">
-    <img src="images/slides-v2/5.jpg" width="2622" height="1206" alt="The worked recording with the Adjust pane open beside it, showing the color choices." loading="lazy">
-  </picture>
-  <picture class="slide">
-    <source media="(max-width: 700px)" srcset="images/slides-v2/6-small.jpg">
-    <img src="images/slides-v2/6.jpg" width="2622" height="1206" alt="The Spectrum pane beside the recording: the sound under the playhead as a graph, its peaks labeled, level with the picture." loading="lazy">
-  </picture>
-  </div>
-  <img class="bezel" src="images/bezel/iphone-landscape.webp" width="2000" height="970" alt="">
-  </div>
-  <p class="pocket">Desktop-class software in your pocket.</p>
-  <div class="slide-nav"><button class="arrow prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" role="tablist" aria-label="Slides"><button role="tab" aria-label="Slide 1" aria-selected="true"></button><button role="tab" aria-label="Slide 2" aria-selected="false"></button><button role="tab" aria-label="Slide 3" aria-selected="false"></button><button role="tab" aria-label="Slide 4" aria-selected="false"></button><button role="tab" aria-label="Slide 5" aria-selected="false"></button><button role="tab" aria-label="Slide 6" aria-selected="false"></button></div><button class="arrow next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-</figure>
-
-<section class="screen trio" aria-label="iCloud Sync between iPhone, iPad and Mac">
-    <div class="family">
-      <svg class="sync" viewBox="-8 0 16 11.64" aria-hidden="true">
-        <path class="cloud" transform="translate(-1.32 -0.45) scale(0.11)" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z"/>
-        <g class="waves"></g>
-      </svg>
-      <div class="dev dev-phone"><img src="images/devices/iphone-landscape.webp" width="1400" height="679" alt="SpectroGram on iPhone"><svg class="marks" viewBox="0 0 1400 679" aria-hidden="true"></svg></div>
-      <div class="dev dev-pad"><img src="images/devices/ipad.webp" width="1100" height="783" alt="The same recording on iPad"><svg class="marks" viewBox="0 0 1100 783" aria-hidden="true"></svg></div>
-      <div class="dev dev-mac"><img src="images/devices/mac.webp" width="1600" height="965" alt="The same recording on a MacBook Pro"><svg class="marks" viewBox="0 0 1600 965" aria-hidden="true"></svg></div>
-    </div>
-    <div class="fam-text">
-      <h2>Your recordings, everywhere.</h2>
-      <p>Record on iPhone, pick out sounds on iPad, finish on the Mac. With iCloud Sync on, every recording, selection and note follows you.</p>
-    </div>
-  </section>
-
-<div class="screen last">
-<main>
-  <div class="features">
-    <div class="card"><h3>Draw around a sound</h3><p>Boxes, ranges, lines and freehand strokes, kept in seconds and hertz so they stay on the sound at any zoom.</p></div>
-    <div class="card"><h3>Hear it on its own</h3><p>Play only what you drew, with everything else taken away. Learn a noise and remove it.</p></div>
-    <a class="card card-link" href="support/#devices"><h3>iPhone, iPad, Mac and Apple&nbsp;Watch</h3><p>Apple Watch records to your iPhone. Optional iCloud Sync in your own iCloud.</p><span class="more">Supported devices ›</span></a>
-    <div class="card"><h3>Nothing collected</h3><p>No accounts, analytics, ads or tracking. Your recordings stay on your devices. <a href="privacy/">Privacy&nbsp;Policy</a></p></div>
-  </div>
+<main id="what"><div class="intro split">
+<div><h2>What is it?</h2>
+<p class="lead">An advanced sound recorder with a built-in spectrogram.</p></div>
+<p class="who">Made for birders and nature recordists, musicians, audio engineers, teachers and students, and anyone working with speech. Record a sound, see it as a picture, and pick out just the part you need. Study a birdsong, see the overtones in a note, find and remove a hum, or show a class how sound works.</p>
+</div>
+<section class="uses" aria-label="What people use it for"><h2>What people use it for</h2><div class="ugrid">
+<figure><img src="images/uses/birds.jpg" alt="A Western Meadowlark's song marked on the spectrogram"><figcaption><strong>Birdsong</strong>Mark one call, then find the rest.</figcaption></figure>
+<figure><img src="images/uses/engine.jpg" alt="A Prius accelerating, with the engine note, its harmonics and notes marked"><figcaption><strong>Engines and machines</strong>See the note behind a whine or rattle.</figcaption></figure>
+<figure><img src="images/uses/voices.jpg" alt="Apollo 11 Mission Control audio with a transcript"><figcaption><strong>Voices</strong>Pick out who spoke and read what was said.</figcaption></figure>
+<figure><img src="images/uses/field.jpg" alt="A Yellowstone marsh recording with notes pinned to its sounds"><figcaption><strong>Field recordings</strong>Pull one sound out of a busy scene.</figcaption></figure>
+</div></section>
+<div class="tour"><div class="rows cycle">
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="Isolate any sound"><img src="images/slides-v2/find-meadowlark.jpg" width="2622" height="1206" alt="Find More Like This"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Pick out a sound</h2><div class="caps"><p><strong>Isolate any sound</strong>Select it on the spectrogram, then play or export it on its own.</p><p hidden><strong>Find More Like This</strong>Mark one sound and the app finds others like it. You choose which to keep.</p></div><div class="dots"><button type="button" aria-label="Isolate any sound" aria-current="true"></button><button type="button" aria-label="Find More Like This"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="Noise reduction"><img src="images/slides-v2/hear.jpg" width="2622" height="1206" alt="Hear What You See"><img src="images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Clean it up</h2><div class="caps"><p><strong>Noise reduction</strong>Learn the background noise and remove it.</p><p hidden><strong>Hear What You See</strong>Adjust the picture and you adjust the sound. What looks dark plays silent.</p></div><div class="dots"><button type="button" aria-label="Noise reduction" aria-current="true"></button><button type="button" aria-label="Hear What You See"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="Precise zoom"><img src="images/slides-v2/6.jpg" width="2622" height="1206" alt="Spectrum"><img src="images/slides-v2/notes-marsh.jpg" width="2622" height="1206" alt="Notes"><img src="images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Look closer</h2><div class="caps"><p><strong>Precise zoom</strong>Time and pitch, on a linear, log or mel scale.</p><p hidden><strong>Spectrum</strong>The sound under the playhead as a graph, level with the picture.</p><p hidden><strong>Notes</strong>Pin one to a moment and a pitch.</p></div><div class="dots"><button type="button" aria-label="Precise zoom" aria-current="true"></button><button type="button" aria-label="Spectrum"></button><button type="button" aria-label="Notes"></button></div></div></section>
+<section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="Imports most formats"><img src="images/slides-v2/mics-apollo.jpg" width="2622" height="1206" alt="Multi-mic"><img src="images/slides-v2/plugins.jpg" width="2622" height="1206" alt="Sensor plugins*"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Bring more in</h2><div class="caps"><p><strong>Imports most formats</strong>WAV, MP3, M4A, FLAC, AIFF and video, from Files or Photos.</p><p hidden><strong>Multi-mic</strong>Record up to 8 tracks from compatible inputs.</p><p hidden><strong>Sensor plugins*</strong>Motion, air pressure and location, timed with the sound.</p></div><div class="dots"><button type="button" aria-label="Imports most formats" aria-current="true"></button><button type="button" aria-label="Multi-mic"></button><button type="button" aria-label="Sensor plugins*"></button></div></div></section>
+</div>
+<section class="chapter" id="every"><div class="sky"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cloud-dark.webp"><img class="cloudbg" src="images/cloud-light.webp" alt=""></picture><div class="skycopy"><h2 class="skytext">Your recordings on all your devices.</h2><p class="skyblurb">Start a recording on one device and open it on another. With iCloud Sync on, your selections and notes come along too.</p></div><div class="trio3">
+<img src="images/devices/mac-air15.webp" width="1675" height="1017" alt="SpectroGram on a MacBook Air">
+<img src="images/devices/iphone-landscape.webp" width="1400" height="679" alt="SpectroGram on iPhone">
+<img src="images/devices/watch.webp" width="620" height="940" alt="SpectroGram on Apple Watch">
+<img src="images/devices/ipads.webp" width="1239" height="949" alt="SpectroGram on iPad Pro and iPad mini">
+</div></div><p class="note">iPhone, iPad, Mac and Apple Watch. Optional iCloud Sync.</p></section></div><div class="specs"><h2 class="all">Everything else</h2>
+<section class="fgroup"><h2>See sound</h2><ul class="flist"><li><strong>A live spectrogram</strong><span>Every recording drawn as time across, pitch up, loudness as color, at 120 Hz on ProMotion.</span></li><li><strong>Pinch to zoom time or pitch<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Sideways zooms time, up and down zooms pitch, diagonal zooms both. Two fingers pan.</span></li><li><strong>Sharp at every zoom</strong><span>Three analyses of each recording; the sharpest for the zoom is drawn, blended as you zoom.</span></li><li><strong>Sharpest In</strong><span>Choose Auto, Timing or Pitch when you want short clicks or fine harmonics.</span></li><li><strong>Linear, Log or Mel</strong><span>Three pitch scales, saved with each recording.</span></li><li><strong>Eight color maps</strong><span>Plus Black, Bright and Gamma, with one tap back to Auto.</span></li><li><strong>Ultrasonic recordings</strong><span>96 kHz and up get an extra, sharper layer for bat-like calls.</span></li><li><strong>Two-hour recordings</strong><span>Long files open and scroll at full frame rate with a fixed memory budget.</span></li><li><strong>Minimap</strong><span>Zoomed in, a small map shows where you are in the whole recording.</span></li><li><strong>Spectrum view</strong><span>The sound under the playhead as a graph, level with the picture.</span></li></ul></section>
+<section class="fgroup"><h2>Pick out a sound</h2><ul class="flist"><li><strong>Draw around it</strong><span>Rectangle, Range, Line through points, freehand Brush, and an Eraser.</span></li><li><strong>Hear it on its own</strong><span>Play only what you drew; everything else is taken away.</span></li><li><strong>Hear What You See</strong><span>Play exactly what the picture shows: what is dark is silent.</span></li><li><strong>Named, colored selections</strong><span>Rename, recolor, zoom to, share or delete each one from one panel.</span></li><li><strong>Several at once</strong><span>Choose many and play them in place or back to back.</span></li><li><strong>Trace Sound</strong><span>Follow a sound along its pitch automatically.</span></li><li><strong>Find More Like This</strong><span>Find every other place a chosen sound happens.</span></li><li><strong>Notes</strong><span>Pin a note to a moment and a pitch, or to a time alone.</span></li><li><strong>Scrub</strong><span>Drag the playhead to hear what is under your finger.</span></li><li><strong>Playback speed</strong><span>¼× to 2×, pitch kept. Lock the view to follow the playhead.</span></li><li><strong>Undo and Redo</strong><span>Every shape, note and change, step by step.</span></li><li><strong>Non-destructive</strong><span>The original file is never changed.</span></li></ul></section>
+<section class="fgroup"><h2>Clean it up</h2><ul class="flist"><li><strong>Learn Noise</strong><span>Mark a quiet stretch; that noise is taken out of the picture and the sound.</span></li><li><strong>Reference-mic cancellation</strong><span>With two mics, cancel what the second one hears from the first.</span></li><li><strong>Boost</strong><span>Up to +24 dB to hear quiet recordings, with a limiter. Exports stay untouched.</span></li></ul></section>
+<section class="fgroup"><h2>Record</h2><ul class="flist"><li><strong>One tap</strong><span>A live spectrogram of the last 8 seconds while you record, with a level meter.</span></li><li><strong>Choose the microphone<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Bottom, front or back mic, or a wired or USB one.</span></li><li><strong>Up to 8 tracks</strong><span>Multichannel interfaces and two-mic receivers keep every channel.</span></li><li><strong>Spatial Audio<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Record the built-in mics as first-order ambisonics.</span></li><li><strong>Never lose a take<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Recording survives calls, locking the screen and even a crash.</span></li><li><strong>Name it as you go</strong><span>Name the take before or while it records.</span></li><li><strong>Shortcuts, Siri and Control Center<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Start recording from anywhere, with a Live Activity on the Lock Screen and in the Dynamic Island.</span></li><li><strong>Apple Watch</strong><span>Record on your wrist; the take goes straight to your iPhone.</span></li><li><strong>Lossless</strong><span>Saved as Apple Lossless, up to an hour per take (10 minutes on Apple Watch).</span></li></ul></section>
+<section class="fgroup"><h2>Plugins</h2><ul class="flist"><li><strong>Acceleration<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Motion in x, y and z at 50 Hz, lined up with the sound.</span></li><li><strong>Air Pressure<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Pressure and relative altitude from the barometer.</span></li><li><strong>Location Track</strong><span>Your path, speed, heading and attitude, drawn on a map.</span></li><li><strong>Where it was made</strong><span>One coordinate saved in the file, if you turn it on.</span></li></ul></section>
+<section class="fgroup"><h2>Find sounds and words</h2><ul class="flist"><li><strong>Sound Labels</strong><span>On-device machine learning names the sounds in each recording.</span></li><li><strong>Transcripts<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Spoken words written out, on your device.</span></li><li><strong>Search</strong><span>Find recordings by name, by sound or by a word that was said.<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></span></li></ul></section>
+<section class="fgroup"><h2>Organize and share</h2><ul class="flist"><li><strong>Library</strong><span>Rows or large previews, each with its own picture.</span></li><li><strong>Groups<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>Drag one recording onto another to group them.</span></li><li><strong>Export</strong><span>Whole recordings or single selections, as files, in one go.</span></li><li><strong>Share a sound or a picture</strong><span>A selection as audio, or as an image in your colors.</span></li><li><strong>Import<a class="ast" href="support/#depends" aria-label="Not available on all devices">*</a></strong><span>From Files or Photos; videos keep only their sound.</span></li><li><strong>Open in SpectroGram</strong><span>From Files, Mail or any app’s share sheet.</span></li><li><strong>iCloud Sync</strong><span>Optional, in your own iCloud. Edits show on your other devices as you make them.</span></li></ul></section>
+<section class="fgroup"><h2>Across your devices</h2><ul class="flist"><li><strong>iPhone, iPad and Mac</strong><span>One app, the same controls everywhere.</span></li><li><strong>A real Mac app</strong><span>Sidebar, menu bar, keyboard shortcuts, right-click and trackpad gestures.</span></li><li><strong>iPad with a keyboard</strong><span>Shortcuts, pointer, ⌘- and Shift-click, drag to select.</span></li><li><strong>Foldable iPhone</strong><span>Lays out for every posture and Split View.</span></li><li><strong>Light and dark</strong><span>Follows your system, or choose one.</span></li><li><strong>User Guide</strong><span>Built in, with animated illustrations.</span></li><li><strong>Private</strong><span>No accounts, ads, analytics or tracking. Nothing collected.</span></li></ul></section>
+<section class="fgroup"><h2>AI assistants</h2><ul class="flist"><li><strong>MCP on Mac</strong><span>Connect one to the Mac app.</span></li></ul></section>
+</div>
+<p class="promise"><span>Free<br>Forever</span></p>
+<section class="usual" aria-label="None of the usual"><h2>None of the usual.</h2><ul><li><strong>Ads?</strong><span>No.</span></li><li><strong>Paywalls?</strong><span>No.</span></li><li><strong>Subscriptions?</strong><span>No.</span></li><li><strong>Accounts?</strong><span>No.</span></li><li><strong>Watermarks?</strong><span>No.</span></li><li><strong>Export limits?</strong><span>No.</span></li></ul></section>
+<p class="get"><span class="badge">Coming soon to the App Store</span></p>
+<p class="foot">* Not available on all devices. <a href="support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 Mission Control audio from NASA.</p>
 </main>
-
 <footer>
-  <a href="./">SpectroGram Studio</a><a href="features/">What is it?</a><a href="privacy/">Privacy Policy</a><a href="support/">Support</a>
+  <a href="./">SpectroGram Studio</a><a href="#what">What is it?</a><a href="privacy/">Privacy Policy</a><a href="support/">Support</a>
   <p>© 2026 SpectroGram Studio. This site uses no cookies or trackers.</p>
 </footer>
-</div>
 <script>
-{
-  const slides = [...document.querySelectorAll('.slide')];
-  const dots = [...document.querySelectorAll('.dots button')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let shown = 0, timer = null;
-  function show(i) {
-    const next = (i + slides.length) % slides.length;
-    if (next === shown) return;
-    slides.forEach(s => s.classList.remove('was'));
-    slides[shown].classList.add('was');
-    shown = next;
-    slides.forEach((s, n) => s.classList.toggle('on', n === shown));
-    dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === shown)));
-  }
-  function play() {
-    clearInterval(timer);
-    if (!still.matches) timer = setInterval(() => show(shown + 1), 4000);
-  }
-  dots.forEach((d, n) => d.addEventListener('click', () => { show(n); play(); }));
-  document.querySelector('.arrow.prev').addEventListener('click', () => { show(shown - 1); play(); });
-  document.querySelector('.arrow.next').addEventListener('click', () => { show(shown + 1); play(); });
-  still.addEventListener('change', play);
-  play();
-}
-</script>
-<script>
-// One device at a time under the cloud: it receives the last change, makes its own, sends it
-// up, and slides left for the next one (iPhone, iPad, Mac, and around again).
-// The cloud is Heroicons' "cloud" (MIT, github.com/tailwindlabs/heroicons). The marks are a
-// stand-in drawn over the screenshots, placed in seconds and hertz so they sit on the same
-// sound on every device. With Reduce Motion, the iPhone stays put.
-{
-  const family = document.querySelector('.family');
-  if (family) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const el = (tag, attrs, parent) => {
-      const e = document.createElementNS(ns, tag);
-      for (const k in attrs) e.setAttribute(k, attrs[k]);
-      parent?.append(e); return e;
-    };
-    const clamp = x => Math.min(1, Math.max(0, x));
-    const ease = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
-    const sync = family.querySelector('.sync'), cloud = sync.querySelector('.cloud');
-
-    // Three arched waves in the middle of the gap, bulging the way they travel.
-    const top = { phone: 5.69, pad: 3.6, mac: 2.6 };          // each device's top, in inches
-    const waves = (gapTop, gapBottom, up) => {
-      const t = up ? -Math.PI / 2 : Math.PI / 2, mid = (gapTop + gapBottom) / 2, cy = mid - 0.8 * Math.sin(t);
-      return [0.5, 0.8, 1.1].map(r => {
-        const pt = a => `${(r * Math.cos(a)).toFixed(3)} ${(cy + r * Math.sin(a)).toFixed(3)}`;
-        return el('path', { d: `M${pt(t - 0.45)}A${r} ${r} 0 0 1 ${pt(t + 0.45)}` }, sync.querySelector('.waves'));
-      });
-    };
-
-    // Axis calibration of each screenshot: x of 20 s, points per second, y of 100 Hz, per octave.
-    const axis = {
-      phone: { screen: [24.7, 28.9, 1351, 621.4, 90], x20: 357, pps: 10.9, y100: 578.5, per: 70.7, font: 30, r: 9 },
-      pad: { screen: [40.1, 40.1, 1021.5, 704, 22], x20: 226.5, pps: 8.85, y100: 663.6, per: 80.1, font: 19, r: 6 },
-      mac: { screen: [164.4, 23.1, 1271, 825.7, 8], x20: 692, pps: 7.94, y100: 758, per: 90.4, font: 21, r: 7 },
-    };
-    const edits = [
-      { box: [74, 88, 95, 210], name: 'Second pull', color: '#4fe3ff' },
-      { box: [89, 98, 95, 210], name: 'Third pull', color: '#7dff9b' },
-      { note: [66, 2500], name: 'Whine starts here', color: '#ffffff' },
-      { box: [19, 27, 260, 1300], name: 'Beeps', color: '#ffd84d' },
-      { line: [[99, 105], [101, 135], [103.5, 150], [106, 158], [108.5, 160]], name: 'Engine', color: '#4fe3ff' },
-      { note: [91, 1100], name: 'Lift off here', color: '#ffffff' },
-    ];
-
-    const devices = ['phone', 'pad', 'mac'].map(id => {
-      const node = family.querySelector('.dev-' + id), svg = node.querySelector('.marks'), c = axis[id];
-      const X = t => c.x20 + (t - 20) * c.pps;
-      const Y = f => c.y100 - (Math.log2(1 + f / 40) - Math.log2(3.5)) * c.per;
-      const marks = edits.map(e => {
-        const g = el('g', { opacity: 0 }, svg);
-        const label = (x, y) => {
-          const l = el('g', {}, g), w = e.name.length * c.font * 0.56 + c.font * 0.8;
-          el('rect', { x, y: y - c.font * 1.55, width: w, height: c.font * 1.4, rx: c.font * 0.7, fill: '#111', 'fill-opacity': 0.85 }, l);
-          el('text', { x: x + c.font * 0.4, y: y - c.font * 0.52, 'font-size': c.font, fill: e.color }, l).textContent = e.name;
-          return l;
-        };
-        let draw, tip, name;
-        if (e.box) {
-          const [t0, t1, f0, f1] = e.box, x = X(t0), y = Y(f1), w = X(t1) - x, ht = Y(f0) - y;
-          const rect = el('rect', { x, y, class: 'shape', stroke: e.color, fill: e.color }, g);
-          name = label(x, y - 4);
-          draw = p => { rect.setAttribute('width', w * p); rect.setAttribute('height', ht * p); };
-          tip = p => [x + w * p, y + ht * p];
-        } else if (e.line) {
-          const pts = e.line.map(([t, f]) => [X(t), Y(f)]);
-          const path = el('path', { class: 'shape open', stroke: e.color }, g);
-          name = label(pts[0][0], pts[pts.length - 1][1] - c.font);
-          const at = p => {
-            const s = p * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(s)), u = s - i;
-            return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u];
-          };
-          draw = p => {
-            const s = p * (pts.length - 1), done = pts.slice(0, Math.floor(s) + 1).concat([at(p)]);
-            path.setAttribute('d', 'M' + done.map(q => q.join(' ')).join('L'));
-          };
-          tip = at;
-        } else {
-          const [t, f] = e.note, x = X(t), y = Y(f);
-          const dot = el('circle', { cx: x, cy: y, fill: e.color }, g);
-          name = label(x + c.r, y);
-          draw = p => dot.setAttribute('r', c.r * p);
-          tip = () => [x, y];
-        }
-        return { g, draw, tip, name };
-      });
-      const finger = el('circle', { class: 'finger', r: c.r * 2.4, opacity: 0 }, svg);
-      // The dark screen it arrives with.
-      const [sx, sy, sw, sh, sr] = c.screen, off = el('g', {}, svg);
-      el('rect', { x: sx, y: sy, width: sw, height: sh, rx: sr, fill: '#000' }, off);
-      return { id, node, off, marks, finger, up: waves(1.7, top[id], true), down: waves(1.7, top[id], false) };
-    });
-
-    const step = 5.45, slide = 0.9;
-    const pulse = x => x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x);
-    const light = (list, t) => list.forEach((p, i) => p.style.opacity = pulse((t - i * 0.2) / 0.55).toFixed(3));
-    const n = edits.length, mod = (a, m) => ((a % m) + m) % m;
-
-    const draw = s => {
-      const k = Math.floor(s / step), t = s - k * step, width = family.clientWidth;
-      devices.forEach((d, i) => {
-        const current = i === mod(k, 3), leaving = i === mod(k - 1, 3) && t < slide;
-        d.node.style.visibility = current || leaving ? 'visible' : 'hidden';
-        const p = ease(clamp(t / slide));
-        d.node.style.setProperty('--slide', `${(current ? (1 - p) : -p) * width}px`);
-        light(d.down, current ? t - 1.35 : -1);
-        light(d.up, current ? t - 3.95 : -1);
-        if (!current && !leaving) return;
-        // The turn whose changes are on this screen (the leaving device keeps its own).
-        const turn = current ? k : k - 1, at = current ? t : step;
-        d.marks.forEach((m, j) => {
-          const age = mod(turn - j, n);          // 0: made here now, 1: arriving, 2: already there
-          const shown = age <= 2;
-          const own = clamp((at - 2.65) / 0.8);
-          const alpha = !shown ? 0 : age === 0 ? (own > 0 ? 1 : 0) : age === 1 ? clamp((at - 2.05) / 0.4) : 1;
-          m.g.setAttribute('opacity', alpha);
-          if (alpha) {
-            const q = age === 0 ? ease(own) : 1;
-            m.draw(q);
-            m.name.setAttribute('opacity', age === 0 ? clamp((at - 3.45) / 0.25) : 1);
-            if (age === 0) { const [x, y] = m.tip(q); d.finger.setAttribute('cx', x); d.finger.setAttribute('cy', y); }
-          }
-        });
-        d.finger.setAttribute('opacity', current ? Math.min(1, pulse((at - 2.5) / 1.1) * 3) : 0);
-        d.off.setAttribute('opacity', current ? 1 - ease(clamp((t - 1.0) / 0.3)) : 0);
-
-      });
-      // The cloud lights as a change reaches it and holds it until the next device is awake.
-      const lit = t > 4.55 ? clamp((t - 4.55) / 0.4) : 1 - clamp((t - 1.55) / 1.0);
-      cloud.style.setProperty('--lit', lit.toFixed(3));
-    };
-
-    // In a tall window the iPad and Mac sit lower (--drop in the CSS): match the drawing's height
-    // in inches and keep each device's waves in the middle of its gap.
-    const room = { phone: 0, pad: 2.1, mac: 3.1 };
-    const fit = () => {
-      const inch = devices[0].node.offsetWidth / 5.906;
-      if (!inch) return;
-      const lift = Math.max(0, family.clientHeight / inch - 11.64);
-      sync.setAttribute('viewBox', `-8 0 16 ${(11.64 + lift).toFixed(3)}`);
-      devices.forEach(d => {
-        const shift = `translate(0 ${(Math.min(lift, room[d.id]) / 2).toFixed(3)})`;
-        d.up.concat(d.down).forEach(p => p.setAttribute('transform', shift));
-      });
-    };
-    fit();
-    new ResizeObserver(fit).observe(family);
-
-    draw(step - 0.01);       // the still picture: iPhone lit, its changes on it
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let clock = slide, last = null, visible = false;   // start with the iPhone in place
-      /*test*/
-      const frame = now => {
-        if (!visible) { last = null; return; }
-        if (last !== null) clock += Math.min(0.05, (now - last) / 1000);
-        last = now; draw(clock); requestAnimationFrame(frame);
-      };
-      new IntersectionObserver(([e]) => {
-        const was = visible; visible = e.isIntersecting;
-        if (visible && !was) requestAnimationFrame(frame);
-      }, { threshold: 0.3 }).observe(family);
-    }
-  }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// One clock for the page: every 1.6 s it is the next row's turn, in page order, so rows
+// never swipe together and each one holds for 6.4 s, however the page was scrolled.
+const rows = [];
+document.querySelectorAll('.cycle .r').forEach(row => {
+  const track = row.querySelector('.track'), caps = [...row.querySelectorAll('.caps p')], dots = [...row.querySelectorAll('.dots button')];
+  const n = caps.length; let i = 0, seen = false, skip = false;
+  const ctrack = document.createElement('div'); ctrack.className = 'ctrack';
+  caps.forEach(p => { p.hidden = false; ctrack.append(p); });
+  const twin = caps[0].cloneNode(true); twin.setAttribute('aria-hidden', 'true'); ctrack.append(twin);
+  row.querySelector('.caps').append(ctrack);
+  const show = (k, animate = true) => {
+    [track, ctrack].forEach(t => { t.style.transition = animate ? '' : 'none'; t.style.transform = `translateX(${-100 * k}%)`; });
+    i = k % n;
+    caps.forEach((p, j) => p.setAttribute('aria-hidden', j !== i));
+    dots.forEach((d, j) => d.setAttribute('aria-current', j === i));
+  };
+  track.addEventListener('transitionend', () => { if (track.style.transform === `translateX(${-100 * n}%)`) show(0, false); });
+  dots.forEach((d, j) => d.addEventListener('click', () => { show(j); skip = true; }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.6 }).observe(row);
+  rows.push(() => { if (skip) { skip = false; return; } if (seen && n > 1) show(i + 1); });
+});
+let turn = 0;
+// Nothing moves for the first 6 s after the page opens, so the reader can settle in.
+if (!still) setTimeout(() => setInterval(() => { rows[turn % rows.length](); turn++; }, 1600), 6000);
+</script><script>
+const fill = document.querySelector('.promise span');
+if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const drift = () => fill.style.backgroundPosition = `50% ${-40 - 320 * Math.max(0, Math.min(1, fill.getBoundingClientRect().top / innerHeight))}px`;
+  addEventListener('scroll', drift, { passive: true }); addEventListener('resize', drift); drift();
 }
 </script>
 </body>
