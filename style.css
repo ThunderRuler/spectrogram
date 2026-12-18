@@ -378,3 +378,37 @@ a.card-link:hover { text-decoration: none; border-color: var(--accent); }
   .rows .r, .rows .r:nth-child(even) { display: block; text-align: center; }
   .rows .r h2 { margin-top: 18px; }
 }
+
+/* Support: feature availability table. White marks only: check, ring (with limits), dash (no). */
+.matrix { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; margin-top: 4px; }
+.matrix col.feat { width: 38%; }
+.matrix th, .matrix td { padding: 10px 6px; border-top: 0.5px solid var(--glass-edge); text-align: center; vertical-align: middle; }
+.matrix thead th { font-size: 14px; font-weight: 600; color: var(--muted); border-top: 0; }
+.matrix th[scope=row] { text-align: left; font-weight: 500; padding-left: 0; }
+.matrix tr.grp th { text-align: left; padding: 22px 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.matrix td small { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.2; color: var(--muted); }
+.mk { display: block; width: 22px; height: 22px; margin: 0 auto; }
+.mk path { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mk.p circle { fill: none; stroke: var(--text); stroke-opacity: .75; stroke-width: 1.8; }
+span.mk.n { color: var(--muted); opacity: .6; font-size: 20px; line-height: 22px; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.legend span:not(.mk) { display: inline-flex; align-items: center; gap: 6px; }
+.legend .mk { width: 16px; height: 16px; margin: 0; }
+.legend span.mk.n { width: 12px; font-size: 15px; line-height: 16px; }
+@media (max-width: 560px) { .matrix { font-size: 13.5px; } .matrix col.feat { width: 34%; } .matrix thead th { font-size: 12px; } .matrix td small { font-size: 10.5px; } .matrix th, .matrix td { padding: 9px 3px; } }
+
+/* Privacy: what we collect, what reaches us from Apple, what we don't collect. One row each. */
+.collect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 36px;align-items:start} .ccard{background:var(--card);border-radius:22px;padding:22px 22px 10px} .ccard h2{margin:0 0 10px;font-size:20px} .ccard ul{list-style:none;margin:0;padding:0} .ccard li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:.5px solid var(--glass-edge);font-size:16px;white-space:nowrap} .ccard .ico{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} .ccard.no li{color:var(--muted)} @media (max-width:640px){.collect{grid-template-columns:1fr}} .ccard h3.sys{margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--glass-edge);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}.ccard .sysl li{color:var(--muted)}.ccard .sysl li:first-child{border-top:0}.lcol{display:grid;gap:16px}.ccard h3.sys{margin:0 0 8px;padding:0;border:0;font-size:16px;letter-spacing:0;text-transform:none;color:var(--text);font-weight:700}
+
+/* What is it?: None of the usual. */
+.usual { max-width: 520px; margin: 56px auto 0; }
+.usual h2 { text-align: center; font-size: 30px; margin: 0 0 12px; }
+.usual ul { list-style: none; margin: 0; padding: 0; }
+.usual li { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 4px; border-top: .5px solid var(--glass-edge); font-size: 24px; letter-spacing: -.01em; }
+.usual strong { font-weight: 600; }
+.usual span { color: var(--accent); font-weight: 600; }
+@media (max-width: 560px) { .usual li { font-size: 20px; } }
+
+.ccard .cnote { margin: -4px 0 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.ccard .ast { color: var(--accent); text-decoration: none; margin-left: 1px; }
+.collect + .collect { margin-top: -20px; }
