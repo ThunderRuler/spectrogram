@@ -39,11 +39,12 @@ main p.get { margin: 28px 0 72px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .cycle .track, .cycle .ctrack { transition: none; } }
 .tour p.note { margin: 36px auto 0; }
 .trio3 { display: flex; align-items: flex-end; width: min(1392px, calc(100vw - 16px)); margin-left: 50%; transform: translateX(-50%); }
-.trio3 img { flex: none; height: auto; }
-.trio3 img:nth-child(1) { width: 35.52%; margin-left: 3.76%; }
-.trio3 img:nth-child(2) { width: 14%; margin-left: 4.1%; }
-.trio3 img:nth-child(3) { width: 4.35%; margin-left: 0.9%; }
-.trio3 img:nth-child(4) { width: 26.36%; margin-left: 7.26%; }
+.trio3 > * { flex: none; height: auto; }
+.trio3 picture img { display: block; width: 100%; height: auto; }
+.trio3 > :nth-child(1) { width: 35.52%; margin-left: 3.76%; }
+.trio3 > :nth-child(2) { width: 14%; margin-left: 4.1%; }
+.trio3 > :nth-child(3) { width: 4.35%; margin-left: 0.9%; }
+.trio3 > :nth-child(4) { width: 26.36%; margin-left: 7.26%; }
 .specs { margin-top: 110px; }
 .specs .fgroup { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin: 0; padding: 22px 0; border-top: 1px solid rgba(128,128,128,.28); text-align: left; }
 .specs .fgroup h2 { margin: 0; font-size: 17px; }
@@ -69,10 +70,10 @@ html.snap { scroll-snap-type: y proximity; }
 .sky .trio3 { position: relative; z-index: 2; width: 100%; margin-left: 0; transform: none; }
 /* MacBook Air 15", iPhone, Watch and iPads to scale; equal gaps from the Mac's screen; the opening
    between the Mac's screen and the iPads is centered on the page. */
-.sky .trio3 img:nth-child(1) { width: 35.703%; margin-left: 0.73%; }
-.sky .trio3 img:nth-child(2) { width: 13.442%; margin-left: 4.326%; }
-.sky .trio3 img:nth-child(3) { width: 4.177%; margin-left: 0.864%; }
-.sky .trio3 img:nth-child(4) { width: 25.309%; margin-left: 6.947%; }
+.sky .trio3 > :nth-child(1) { width: 35.703%; margin-left: 0.73%; }
+.sky .trio3 > :nth-child(2) { width: 13.442%; margin-left: 4.326%; }
+.sky .trio3 > :nth-child(3) { width: 4.177%; margin-left: 0.864%; }
+.sky .trio3 > :nth-child(4) { width: 25.309%; margin-left: 6.947%; }
 .cloudbg { position: absolute; z-index: 0; left: 50%; bottom: -14cqw; width: 140cqw; transform: translateX(-50%); }
 /* Phone: a bigger cloud, so the heading and blurb stay on it (the light-mode cloud has a transparent background). */
 @media (max-width: 700px) { .cloudbg { width: 200cqw; bottom: -24cqw; } }
@@ -104,18 +105,34 @@ body.merged { overflow-x: clip; }
 .ugrid figcaption strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 2px; }
 @media (max-width: 700px) { .ugrid { grid-template-columns: 1fr 1fr; gap: 14px; } }
 
-/* Collage prototype: real spectrograms behind the first screen, 2 px of black between them,
-   the middle left black for the name. One tile at a time sweeps in, as a recording scrolls. */
+/* Collage: real spectrograms behind the whole first screen, 2 px of black between them, dimmed
+   and fading out at the bottom. A soft blur and shadows keep the name readable on it. One tile at
+   a time sinks back into the screen, flips over and comes forward as the next. */
 html { overflow-x: clip; }
 .hero.screen { position: relative; isolation: isolate; color: #f5f5f7; }
-.hero.screen > :not(.collage) { position: relative; z-index: 1; }
+.hero.screen > :not(.collage):not(.veils) { position: relative; z-index: 1; }
+/* Shadows follow the letters and the icon's own outline. */
+.hero h1, .hero .whatis { text-shadow: 0 0 2px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.8), 0 0 26px rgba(0,0,0,.65); }
+.hero .icon { filter: drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 8px 22px rgba(0,0,0,.75)); }
+.hero .badge { box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.6); }
+/* The blur is cut to each thing's shape: the icon's rounded square, each line of the name, the
+   button's capsule, then feathered so it melts into the tiles. */
+.hero .veils { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero .veil { position: absolute; --f: 16px; -webkit-backdrop-filter: blur(12px) brightness(.8); backdrop-filter: blur(12px) brightness(.8);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent), linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent); mask-composite: intersect; }
 .hero .whatis { color: rgba(235, 235, 245, 0.62); }
 .hero .whatis:hover { color: #f5f5f7; }
-.collage { position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #000; overflow: hidden; display: grid; gap: 2px; align-content: start; }
+.collage { position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #000; overflow: hidden; display: grid; gap: 2px; align-content: start;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.collage::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.45); }
 .collage .cell { position: relative; overflow: hidden; background: #000; }
-.collage .t { position: absolute; inset: 0; background-image: url(images/collage.webp); background-repeat: no-repeat; }
-.collage .t.in { clip-path: inset(0 100% 0 0); animation: sweep 1.6s cubic-bezier(.3,0,.2,1) forwards; }
-@keyframes sweep { to { clip-path: inset(0 0 0 0); } }
+.collage .cell { perspective: 700px; }
+.collage .t { position: absolute; inset: 0; background-image: url(images/collage.webp); background-repeat: no-repeat; backface-visibility: hidden; }
+.collage .t.out { animation: tileOut .5s cubic-bezier(.55,0,.8,.3) forwards; }
+.collage .t.in { opacity: 0; animation: tileIn .65s cubic-bezier(.2,.75,.3,1) .45s forwards; }
+@keyframes tileOut { 0% { transform: none; } 35% { transform: translateZ(-70px); opacity: 1; } 100% { transform: translateZ(-70px) rotateX(90deg); opacity: .3; } }
+@keyframes tileIn { 0% { opacity: .3; transform: translateZ(-70px) rotateX(-90deg); } 60% { opacity: 1; transform: translateZ(-70px) rotateX(0); } 100% { opacity: 1; transform: none; } }
 </style></head>
 <body class="merged">
 <header class="bar"><div class="bar-inner">
@@ -124,6 +141,7 @@ html { overflow-x: clip; }
 </div></header>
 <section class="wrap hero screen">
   <div class="collage" aria-hidden="true"></div>
+  <div class="veils" aria-hidden="true"></div>
   <img class="icon" src="images/icon.png" alt="SpectroGram app icon">
   <h1>SpectroGram Studio</h1>
   <span class="badge">Coming soon to the App Store</span>
@@ -147,7 +165,7 @@ html { overflow-x: clip; }
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="Imports most formats"><img src="images/slides-v2/mics-apollo.jpg" width="2622" height="1206" alt="Multi-mic"><img src="images/slides-v2/plugins.jpg" width="2622" height="1206" alt="Sensor plugins*"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Bring more in</h2><div class="caps"><p><strong>Imports most formats</strong>WAV, MP3, M4A, FLAC, AIFF and video, from Files or Photos.</p><p hidden><strong>Multi-mic</strong>Record up to 8 tracks from compatible inputs.</p><p hidden><strong>Sensor plugins*</strong>Motion, air pressure and location, timed with the sound.</p></div><div class="dots"><button type="button" aria-label="Imports most formats" aria-current="true"></button><button type="button" aria-label="Multi-mic"></button><button type="button" aria-label="Sensor plugins*"></button></div></div></section>
 </div>
 <section class="chapter" id="every"><div class="sky"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cloud-dark.webp"><img class="cloudbg" src="images/cloud-white.webp" alt=""></picture><div class="skycopy"><h2 class="skytext">Your recordings on all your devices.</h2><p class="skyblurb">Start a recording on one device and open it on another. With iCloud Sync on, your selections and notes come along too.</p></div><div class="trio3">
-<img src="images/devices/mac-air15-silver.webp" width="1675" height="1017" alt="SpectroGram on a MacBook Air">
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/devices/mac-air15.webp"><img src="images/devices/mac-air15-silver.webp" width="1675" height="1017" alt="SpectroGram on a MacBook Air"></picture>
 <img src="images/devices/iphone-landscape.webp" width="1400" height="679" alt="SpectroGram on iPhone">
 <img src="images/devices/watch.webp" width="620" height="940" alt="SpectroGram on Apple Watch">
 <img src="images/devices/ipads.webp" width="1239" height="949" alt="SpectroGram on iPad Pro and iPad mini">
@@ -165,7 +183,7 @@ html { overflow-x: clip; }
 <p class="promise"><span>Free<br>Forever</span></p>
 <section class="usual" aria-label="None of the usual"><h2>None of the usual.</h2><ul><li><strong>Ads?</strong><span>No.</span></li><li><strong>Paywalls?</strong><span>No.</span></li><li><strong>Subscriptions?</strong><span>No.</span></li><li><strong>Accounts?</strong><span>No.</span></li><li><strong>Watermarks?</strong><span>No.</span></li><li><strong>Export limits?</strong><span>No.</span></li></ul></section>
 <p class="get"><span class="badge">Coming soon to the App Store</span></p>
-<p class="foot">* Not available on all devices. <a href="support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 Mission Control audio from NASA.</p>
+<p class="foot">* Not available on all devices. <a href="support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 Mission Control audio from NASA. The opening collage also uses public-domain and CC0 recordings from NASA, the National Park Service, Musopen and Wikimedia Commons.</p>
 </main>
 <footer>
   <a href="./">SpectroGram Studio</a><a href="#what">What is it?</a><a href="privacy/">Privacy Policy</a><a href="support/">Support</a>
@@ -207,8 +225,8 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <script>
 (() => {
   const box = document.querySelector('.collage'); if (!box) return;
-  const hero = box.parentElement;
-  const COUNT = 57, SHEET_COLS = 12, SHEET_ROWS = 5, GAP = 2;
+  const hero = box.parentElement, veils = hero.querySelector('.veils');
+  const COUNT = 122, SHEET_COLS = 12, SHEET_ROWS = 11, GAP = 2;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cells = [], shown = new Set(), deck = [], recent = [], timer = 0, visible = true;
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -229,16 +247,24 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const rows = Math.ceil((H + GAP) / (h + GAP));
     box.style.gridTemplateColumns = `repeat(${cols}, ${w}px)`;
     box.style.gridAutoRows = `${h}px`;
-    // The name, icon and button sit on black: cells under them (plus a margin) stay empty.
-    const b = box.getBoundingClientRect(), pad = 20;
-    const keep = [...hero.children].filter(e => e !== box).map(e => { const r = document.createRange(); r.selectNodeContents(e); const q = e.children.length || e.textContent.trim() ? r.getBoundingClientRect() : e.getBoundingClientRect(); return q.width ? q : e.getBoundingClientRect(); }).filter(r => r.width);
-    const area = { l: Math.min(...keep.map(r => r.left)) - b.left - pad, r: Math.max(...keep.map(r => r.right)) - b.left + pad,
-                   t: Math.min(...keep.map(r => r.top)) - b.top - pad, btm: Math.max(...keep.map(r => r.bottom)) - b.top + pad };
+    // A blur behind each thing in its own shape: the icon, each line of text, the button.
+    if (veils) {
+      const b = hero.getBoundingClientRect(), shapes = [];
+      for (const e of hero.children) {
+        if (e === box || e === veils) continue;
+        if (e.tagName === 'IMG') { const r = e.getBoundingClientRect(); shapes.push([r, 14, r.width * 0.3]); continue; }
+        if (e.classList.contains('badge')) { const r = e.getBoundingClientRect(); shapes.push([r, 12, r.height / 2 + 12]); continue; }
+        const rg = document.createRange(); rg.selectNodeContents(e);
+        const lines = []; // one box per line of text, trimmed to the letters' height
+        for (const r of rg.getClientRects()) { const l = lines.find(x => Math.abs(x.top - r.top) < 4); if (l) { l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right); } else lines.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }); }
+        for (const l of lines) { const h = l.bottom - l.top, cut = h * 0.12; shapes.push([{ left: l.left, right: l.right, top: l.top + cut, bottom: l.bottom - cut }, 16, h * 0.4]); }
+      }
+      veils.replaceChildren(...shapes.map(([r, p, rad]) => { const v = document.createElement('div'); v.className = 'veil';
+        Object.assign(v.style, { left: r.left - b.left - p + 'px', top: r.top - b.top - p + 'px', width: r.right - r.left + 2 * p + 'px', height: r.bottom - r.top + 2 * p + 'px', borderRadius: rad + 'px' }); return v; }));
+    }
     box.replaceChildren(); cells = []; shown.clear();
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
       const c = document.createElement('div'); c.className = 'cell'; box.append(c);
-      const cl = x * (w + GAP), ct = y * (h + GAP);
-      if (cl < area.r && cl + w > area.l && ct < area.btm && ct + h > area.t) continue;
       const id = next(); if (id === null) continue;
       const t = document.createElement('div'); t.className = 't'; paint(t, id, w, h); c.append(t);
       shown.add(id); cells.push({ c, id, w, h });
@@ -251,6 +277,7 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const id = next(); if (id === null) return;
     const t = document.createElement('div'); t.className = 't in'; paint(t, id, cell.w, cell.h);
     t.addEventListener('animationend', () => { [...cell.c.children].slice(0, -1).forEach(n => n.remove()); }, { once: true });
+    cell.c.lastElementChild?.classList.add('out');
     cell.c.append(t); shown.delete(cell.id); shown.add(id); cell.id = id;
     recent.push(cell); if (recent.length > Math.min(6, cells.length - 1)) recent.shift();
   };
