@@ -35,6 +35,13 @@ main p.get { margin: 28px 0 72px; text-align: center; }
 .cycle .dots { display: flex; justify-content: flex-start; gap: 8px; margin-top: 14px; }
 .cycle .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(128,128,128,.45); cursor: pointer; }
 .cycle .dots button[aria-current="true"] { background: var(--text); }
+/* One button pauses every row that changes by itself (all rows share one clock). */
+.cycle .dots { align-items: center; }
+.cycle .dots button.pause { width: 24px; height: 24px; margin-left: 4px; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
+.cycle .dots button.pause:hover { color: var(--text); }
+.cycle .dots button.pause::before { content: none; }
+.cycle .dots button.pause svg { width: 10px; height: 10px; fill: currentColor; display: block; }
+.cycle .dots button.pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (max-width: 700px) { .cycle .dots { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .cycle .track, .cycle .ctrack { transition: none; } }
 .tour p.note { margin: 36px auto 0; }
@@ -111,6 +118,9 @@ body.merged { overflow-x: clip; }
 html { overflow-x: clip; }
 .hero.screen { position: relative; isolation: isolate; color: #f5f5f7; }
 .hero.screen > :not(.collage):not(.veils) { position: relative; z-index: 1; }
+/* A larger icon with more room above the name. */
+.hero .icon { width: 168px; height: 168px; margin-bottom: 56px; }
+@media (max-width: 700px) { .hero .icon { width: 136px; height: 136px; margin-bottom: 40px; } }
 /* Shadows follow the letters and the icon's own outline. */
 .hero h1, .hero .whatis { text-shadow: 0 0 2px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.8), 0 0 26px rgba(0,0,0,.65); }
 .hero .icon { filter: drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 8px 22px rgba(0,0,0,.75)); }
@@ -133,6 +143,39 @@ html { overflow-x: clip; }
 .collage .t { position: absolute; inset: 0; background-image: url(images/collage.webp); background-repeat: no-repeat; backface-visibility: hidden; }
 .collage .t.out { animation: tileOut .5s cubic-bezier(.55,0,.8,.3) forwards; }
 .collage .t.in { opacity: 0; animation: tileIn .65s cubic-bezier(.2,.75,.3,1) .45s forwards; }
+/* Light mode: white between the tiles, a white clearing, dark words with white halos. */
+@media (prefers-color-scheme: light) {
+  .collage, .collage .cell { background: #fff; }
+  .collage::after { background: radial-gradient(ellipse 34% 46% at 50% 50%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.4) 100%); }
+  .hero.screen { color: #1c1c1e; }
+  .hero h1, .hero .whatis { text-shadow: 0 0 2px rgba(255,255,255,.8), 0 0 10px rgba(255,255,255,.9), 0 0 28px rgba(255,255,255,.8); }
+  .hero .whatis { color: rgba(60, 60, 67, 0.8); }
+  .hero .whatis:hover { color: #1c1c1e; }
+  .hero .icon { filter: drop-shadow(0 8px 22px rgba(0,0,0,.25)); }
+  .hero .badge { box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .hero .veil { -webkit-backdrop-filter: blur(20px) brightness(1.25) saturate(.8); backdrop-filter: blur(20px) brightness(1.25) saturate(.8); }
+}
+@media (prefers-color-scheme: light) and (max-width: 700px) { .collage::after { background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.4) 100%); } }
+
+/* Hear it: the real recording and what the app picked out of it, one switch apart. */
+.hear { width: min(980px, calc(100vw - 32px)); margin: 96px 0 0 50%; transform: translateX(-50%); text-align: center; }
+.hear h2 { font-size: 28px; margin: 0 0 8px; }
+.hear .sub { margin: 0 auto 24px; max-width: 560px; color: var(--muted); font-size: 17px; line-height: 1.45; }
+.hear .pic { position: relative; aspect-ratio: 4 / 1; border-radius: 14px; overflow: hidden; background: #440154; cursor: pointer; }
+.hear .pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s ease; }
+.hear .pic img.b { opacity: 0; }
+.hear.picked .pic img.b { opacity: 1; }
+.hear .head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: #fff; opacity: 0; pointer-events: none; }
+.hear.on .head, .hear.moved .head { opacity: .9; }
+.hear .ctl { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 18px; }
+.hear .play { width: 72px; height: 44px; border: 0; border-radius: 22px; background: #ff3b30; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.hear .play svg { width: 18px; height: 18px; fill: currentColor; }
+.hear .seg { display: flex; padding: 4px; border-radius: 22px; background: rgba(120,120,128,.18); }
+.hear .seg button { height: 36px; padding: 0 18px; border: 0; border-radius: 18px; background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.hear .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.hear .play:focus-visible, .hear .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 700px) { .hear { margin-top: 72px; } .hear .pic { aspect-ratio: 3 / 1; } }
+@media (prefers-reduced-motion: reduce) { .hear .pic img { transition: none; } }
 @keyframes tileOut { 0% { transform: none; } 35% { transform: translateZ(-70px); opacity: 1; } 100% { transform: translateZ(-70px) rotateX(90deg); opacity: .3; } }
 @keyframes tileIn { 0% { opacity: .3; transform: translateZ(-70px) rotateX(-90deg); } 60% { opacity: 1; transform: translateZ(-70px) rotateX(0); } 100% { opacity: 1; transform: none; } }
 </style></head>
@@ -160,6 +203,14 @@ html { overflow-x: clip; }
 <figure><img src="images/uses/voices.jpg" alt="Apollo 11 Mission Control audio with a transcript"><figcaption><strong>Voices</strong>Pick out who spoke and read what was said.</figcaption></figure>
 <figure><img src="images/uses/field.jpg" alt="A Yellowstone marsh recording with notes pinned to its sounds"><figcaption><strong>Field recordings</strong>Pull one sound out of a busy scene.</figcaption></figure>
 </div></section>
+<section class="hear" aria-label="Hear it">
+<h2>Hear it</h2>
+<p class="sub">A dawn chorus in Yellowstone. One selection in SpectroGram keeps only the buzzy song.</p>
+<div class="pic" role="img" aria-label="Spectrogram of 8 seconds of a dawn chorus; with Picked out, only the buzzy song is left">
+<img class="a" src="images/dawn-original.webp" width="1600" height="400" alt=""><img class="b" src="images/dawn-picked.webp" width="1600" height="400" alt=""><span class="head"></span></div>
+<div class="ctl"><button class="play" type="button" aria-label="Play"></button><div class="seg"><button type="button" aria-pressed="true" data-k="a">Original</button><button type="button" aria-pressed="false" data-k="b">Picked out</button></div></div>
+<audio class="a" src="audio/dawn-original.mp4" preload="auto" loop></audio><audio class="b" src="audio/dawn-picked.mp4" preload="auto" loop muted></audio>
+</section>
 <div class="tour"><div class="rows cycle">
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="Isolate any sound"><img src="images/slides-v2/find-meadowlark.jpg" width="2622" height="1206" alt="Find More Like This"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Pick out a sound</h2><div class="caps"><p><strong>Isolate any sound</strong>Select it on the spectrogram, then play or export it on its own.</p><p hidden><strong>Find More Like This</strong>Mark one sound and the app finds others like it. You choose which to keep.</p></div><div class="dots"><button type="button" aria-label="Isolate any sound" aria-current="true"></button><button type="button" aria-label="Find More Like This"></button></div></div></section>
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="Noise reduction"><img src="images/slides-v2/hear.jpg" width="2622" height="1206" alt="Hear What You See"><img src="images/slides-v2/7-adjust.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Clean it up</h2><div class="caps"><p><strong>Noise reduction</strong>Learn the background noise and remove it.</p><p hidden><strong>Hear What You See</strong>Adjust the picture and you adjust the sound. What looks dark plays silent.</p></div><div class="dots"><button type="button" aria-label="Noise reduction" aria-current="true"></button><button type="button" aria-label="Hear What You See"></button></div></div></section>
@@ -214,9 +265,19 @@ document.querySelectorAll('.cycle .r').forEach(row => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.6 }).observe(row);
   rows.push(() => { if (skip) { skip = false; return; } if (seen && n > 1) show(i + 1); });
 });
-let turn = 0;
+let turn = 0, paused = false;
+// A pause button after each row's dots stops them all; any of them starts them again.
+const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6"/></svg>';
+const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2v7.6c0 .5.5.8.9.5l5.6-3.8a.6.6 0 0 0 0-1L3.1.7c-.4-.3-.9 0-.9.5z"/></svg>';
+const toggles = [];
+const paint = () => toggles.forEach(b => { b.innerHTML = paused ? PLAY : PAUSE; b.setAttribute('aria-label', paused ? 'Play slideshows' : 'Pause slideshows'); });
+if (!still) document.querySelectorAll('.cycle .r .dots').forEach(d => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pause';
+  b.addEventListener('click', () => { paused = !paused; paint(); }); d.append(b); toggles.push(b);
+});
+paint();
 // Nothing moves for the first 6 s after the page opens, so the reader can settle in.
-if (!still) setTimeout(() => setInterval(() => { rows[turn % rows.length](); turn++; }, 1600), 6000);
+if (!still) setTimeout(() => setInterval(() => { if (paused) return; rows[turn % rows.length](); turn++; }, 1600), 6000);
 </script><script>
 const fill = document.querySelector('.promise span');
 if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -290,6 +351,31 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   const start = () => { build(); run(); };
   document.readyState === 'complete' ? start() : addEventListener('load', start);
+})();
+</script>
+<script>
+// Hear it: both clips play together, one muted, so switching is instant and stays in time.
+(() => {
+  const box = document.querySelector('.hear'); if (!box) return;
+  const A = box.querySelector('audio.a'), B = box.querySelector('audio.b'), play = box.querySelector('.play'), head = box.querySelector('.head'), pic = box.querySelector('.pic');
+  const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2v7.6c0 .5.5.8.9.5l5.6-3.8a.6.6 0 0 0 0-1L3.1.7c-.4-.3-.9 0-.9.5z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6"/></svg>';
+  let on = false, raf = 0;
+  const face = () => { play.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); box.classList.toggle('on', on); };
+  const tick = () => { if (A.duration) head.style.left = (A.currentTime / A.duration * 100) + '%'; if (Math.abs(B.currentTime - A.currentTime) > 0.06) B.currentTime = A.currentTime; if (on) raf = requestAnimationFrame(tick); };
+  const start = async () => { B.currentTime = A.currentTime; try { await Promise.all([A.play(), B.play()]); on = true; face(); tick(); } catch (e) { on = false; face(); } };
+  const stop = () => { A.pause(); B.pause(); on = false; cancelAnimationFrame(raf); face(); };
+  play.addEventListener('click', () => on ? stop() : start());
+  box.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    const picked = b.dataset.k === 'b';
+    box.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    box.classList.toggle('picked', picked); A.muted = picked; B.muted = !picked;
+  }));
+  // A click on the picture moves the playhead there.
+  pic.addEventListener('click', e => { if (!A.duration) return; const r = pic.getBoundingClientRect(); A.currentTime = B.currentTime = (e.clientX - r.left) / r.width * A.duration; box.classList.add('moved'); tick(); if (!on) start(); });
+  // Leaving the section stops it.
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) stop(); }).observe(box);
+  face();
 })();
 </script>
 </body>
