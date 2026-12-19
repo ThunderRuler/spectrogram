@@ -33,8 +33,8 @@ main p.get { margin: 28px 0 72px; text-align: center; }
 .cycle .caps p { flex: 0 0 100%; margin: 0; color: var(--muted); }
 .cycle .caps strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 4px; }
 .cycle .dots { display: flex; justify-content: flex-start; gap: 8px; margin-top: 14px; }
-.cycle .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(128,128,128,.45); cursor: pointer; }
-.cycle .dots button[aria-current="true"] { background: var(--text); }
+.cycle .dots button { width: 16px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: rgba(128,128,128,.45); cursor: pointer; transition: width .3s ease, background-color .3s ease; }
+.cycle .dots button[aria-current="true"] { width: 32px; background: var(--text); }
 /* One button pauses every row that changes by itself (all rows share one clock). */
 .cycle .dots { align-items: center; }
 .cycle .dots button.pause { width: 24px; height: 24px; margin-left: 4px; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
@@ -166,6 +166,9 @@ html { overflow-x: clip; }
 .hear .pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s ease; }
 .hear .pic img.b { opacity: 0; }
 .hear .eg.clean .pic img.b { opacity: 1; }
+.hear .eg.picking .pic img.b { opacity: 0; transition: none; }
+.hear .sel { position: absolute; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 3px; background: rgba(255,255,255,.14); box-shadow: 0 0 6px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
+.hear .sel i { position: absolute; right: -4px; bottom: -4px; width: 8px; height: 8px; border-radius: 4px; background: #fff; }
 .hear .head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: #fff; opacity: 0; pointer-events: none; }
 .hear .eg.on .head, .hear .eg.moved .head { opacity: .9; }
 .hear .eg strong { display: block; margin-top: 12px; font-size: 17px; color: var(--text); }
@@ -213,7 +216,7 @@ html { overflow-x: clip; }
 <figure class="eg" data-k="dawn"><div class="pic" role="img" aria-label="Spectrogram of a dawn chorus; picked out, only the buzzy song is left"><img class="a" src="images/hear-dawn-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-dawn-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
 <strong>Birds</strong><p>Pick one bird out of a dawn chorus in Yellowstone.</p>
 <div class="ctl"><button class="play" type="button" aria-label="Play birds"></button><div class="seg"><button type="button" aria-pressed="true" data-v="a">Original</button><button type="button" aria-pressed="false" data-v="b">Picked out</button></div></div></figure>
-<figure class="eg" data-k="train"><div class="pic" role="img" aria-label="Spectrogram of a train with a steady whine and four wheel clicks; picked out, only the four clicks are left"><img class="a" src="images/hear-train-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-train-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
+<figure class="eg" data-k="train" data-from="3.6" data-boxes="50.4,2.8,2,86.7 58.8,2.8,2,86.7 66.6,2.8,2,86.7 74.6,2.9,2,86.7"><div class="pic" role="img" aria-label="Spectrogram of a train with a steady whine and four wheel clicks; picked out, only the four clicks are left"><img class="a" src="images/hear-train-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-train-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
 <strong>Machines</strong><p>Mark each wheel click as a train crosses a rail joint.</p>
 <div class="ctl"><button class="play" type="button" aria-label="Play machines"></button><div class="seg"><button type="button" aria-pressed="true" data-v="a">Original</button><button type="button" aria-pressed="false" data-v="b">Picked out</button></div></div></figure>
 <figure class="eg" data-k="voice"><div class="pic" role="img" aria-label="Spectrogram of Apollo 11 radio speech under static; cleaned, the static is much quieter"><img class="a" src="images/hear-voice-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-voice-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
@@ -227,7 +230,7 @@ html { overflow-x: clip; }
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="Precise zoom"><img src="images/slides-v2/6.jpg" width="2622" height="1206" alt="Spectrum"><img src="images/slides-v2/notes-marsh.jpg" width="2622" height="1206" alt="Notes"><img src="images/slides-v2/zoom-vireo.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Look closer</h2><div class="caps"><p><strong>Precise zoom</strong>Time and pitch, on a linear, log or mel scale.</p><p hidden><strong>Spectrum</strong>The sound under the playhead as a graph, level with the picture.</p><p hidden><strong>Notes</strong>Pin one to a moment and a pitch.</p></div><div class="dots"><button type="button" aria-label="Precise zoom" aria-current="true"></button><button type="button" aria-label="Spectrum"></button><button type="button" aria-label="Notes"></button></div></div></section>
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="Imports most formats"><img src="images/slides-v2/mics-apollo.jpg" width="2622" height="1206" alt="Multi-mic"><img src="images/slides-v2/plugins.jpg" width="2622" height="1206" alt="Sensor plugins*"><img src="images/slides-v2/import.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Bring more in</h2><div class="caps"><p><strong>Imports most formats</strong>WAV, MP3, M4A, FLAC, AIFF and video, from Files or Photos.</p><p hidden><strong>Multi-mic</strong>Record up to 8 tracks from compatible inputs.</p><p hidden><strong>Sensor plugins*</strong>Motion, air pressure and location, timed with the sound.</p></div><div class="dots"><button type="button" aria-label="Imports most formats" aria-current="true"></button><button type="button" aria-label="Multi-mic"></button><button type="button" aria-label="Sensor plugins*"></button></div></div></section>
 </div>
-<section class="chapter" id="every"><div class="sky"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cloud-dark.webp"><img class="cloudbg" src="images/cloud-white.webp" alt=""></picture><div class="skycopy"><h2 class="skytext">Your recordings on all your devices.</h2><p class="skyblurb">Start a recording on one device and open it on another. With iCloud Sync on, your selections and notes come along too.</p></div><div class="trio3">
+<section class="chapter" id="every"><div class="sky"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cloud-dark.webp"><img class="cloudbg" src="images/cloud-white-v2.webp" alt=""></picture><div class="skycopy"><h2 class="skytext">Your recordings on all your devices.</h2><p class="skyblurb">Start a recording on one device and open it on another. With iCloud Sync on, your selections and notes come along too.</p></div><div class="trio3">
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/devices/mac-air15.webp"><img src="images/devices/mac-air15-silver.webp" width="1675" height="1017" alt="SpectroGram on a MacBook Air"></picture>
 <img src="images/devices/iphone-landscape.webp" width="1400" height="679" alt="SpectroGram on iPhone">
 <img src="images/devices/watch.webp" width="620" height="940" alt="SpectroGram on Apple Watch">
@@ -377,18 +380,47 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const k = card.dataset.k, play = card.querySelector('.play'), head = card.querySelector('.head'), pic = card.querySelector('.pic');
     const label = play.getAttribute('aria-label');
     let bufs = null, nodes = null, startAt = 0, offset = 0, clean = false, raf = 0;
+    // Picking out, shown once: the boxes are dragged out one by one, everything else fades away,
+    // the boxes clear, then it plays. After that the switch is instant.
+    let shown = false, anims = [], marks = [];
+    const cancelPick = () => { anims.forEach(a => a.cancel()); anims = []; marks.forEach(m => m.remove()); marks = []; card.classList.remove('picking'); };
+    const pick = () => {
+      shown = true;
+      const boxes = card.dataset.boxes.split(' ').map(x => x.split(',').map(Number));
+      const step = 1000 / boxes.length, T = 1900;
+      card.classList.add('picking');
+      marks = boxes.map(([l, w, t, b]) => { const m = document.createElement('span'); m.className = 'sel'; m.innerHTML = '<i></i>'; Object.assign(m.style, { left: l + '%', top: t + '%' }); pic.appendChild(m); return m; });
+      marks.forEach((m, i) => {
+        const [l, w, t, b] = boxes[i], a = i * step, z = a + step * .9, full = { width: w + '%', height: (b - t) + '%' };
+        anims.push(m.animate([
+          { width: '0%', height: '0%', opacity: 0, offset: 0 },
+          { width: '0%', height: '0%', opacity: 0, offset: a / T, easing: 'cubic-bezier(.3,0,.2,1)' },
+          { ...full, opacity: 1, offset: z / T },
+          { ...full, opacity: 1, offset: 1600 / T },
+          { ...full, opacity: 0, offset: 1 }], { duration: T, fill: 'both' }));
+      });
+      const fade = card.querySelector('img.b').animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1000, duration: 600, easing: 'ease-in-out', fill: 'both' });
+      anims.push(fade);
+      Promise.all(anims.map(a => a.finished)).then(() => { cancelPick(); start(); }, () => {});
+    };
     const face = on => { play.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? label.replace('Play', 'Pause') : label); card.classList.toggle('on', on); };
     const dur = () => bufs ? bufs[0].duration : 1;
     const pos = () => nodes ? (offset + ctx.currentTime - startAt) % dur() : offset;
     const tick = () => { head.style.left = (pos() / dur() * 100) + '%'; if (nodes) raf = requestAnimationFrame(tick); };
     const stop = () => { if (!nodes) return; offset = pos(); nodes.forEach(n => { try { n.src.stop(); } catch (e) {} }); nodes = null; cancelAnimationFrame(raf); face(false); if (current === card) current = null; };
-    const start = async () => {
+    let loading = null;
+    // Called from the click itself, so iPhone Safari lets the audio start after the animation.
+    const ready = () => {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') await ctx.resume();
+      const woke = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
+      loading = loading || Promise.all([decode(`audio/${k}-original.mp4`), decode(`audio/${k}-clean.mp4`)]).then(b => bufs = b, e => { loading = null; throw e; });
+      return Promise.all([woke, loading]);
+    };
+    const start = async () => {
       if (current && current !== card) current.stopPlaying();
       play.disabled = true;
-      try { bufs = bufs || await Promise.all([decode(`audio/${k}-original.mp4`), decode(`audio/${k}-clean.mp4`)]); }
-      finally { play.disabled = false; }
+      try { await ready(); } finally { play.disabled = false; }
+      if (nodes) return;
       nodes = bufs.map((buf, i) => {
         const src = ctx.createBufferSource(), g = ctx.createGain();
         src.buffer = buf; src.loop = true; g.gain.value = (i === 1) === clean ? 1 : 0;
@@ -398,20 +430,26 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       nodes.forEach(n => n.src.start(startAt, offset % dur()));
       current = card; face(true); tick();
     };
-    card.stopPlaying = stop;
-    play.addEventListener('click', () => nodes ? stop() : start());
+    card.stopPlaying = () => { cancelPick(); stop(); };
+    play.addEventListener('click', () => { cancelPick(); nodes ? stop() : start(); });
     card.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
       clean = b.dataset.v === 'b';
       card.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
       card.classList.toggle('clean', clean);
+      cancelPick();
+      if (clean && !shown && card.dataset.boxes && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (current && current !== card) current.stopPlaying();
+        stop(); ready().catch(() => {}); offset = +card.dataset.from || 0; card.classList.add('moved'); head.style.left = (card.dataset.from / 8 * 100) + '%';
+        pick(); return;
+      }
       if (nodes) nodes.forEach((n, i) => n.g.gain.setTargetAtTime((i === 1) === clean ? 1 : 0, ctx.currentTime, 0.015));
     }));
     // A click on the picture moves the playhead there and plays from it.
-    pic.addEventListener('click', e => { const r = pic.getBoundingClientRect(); const was = !!nodes; stop(); offset = (e.clientX - r.left) / r.width * dur(); card.classList.add('moved'); tick(); start(); });
+    pic.addEventListener('click', e => { const r = pic.getBoundingClientRect(); cancelPick(); stop(); offset = (e.clientX - r.left) / r.width * dur(); card.classList.add('moved'); tick(); start(); });
     face(false);
   });
   // Leaving the section stops whatever plays.
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && current) current.stopPlaying(); }).observe(document.querySelector('.hear'));
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) cards.forEach(c => c.stopPlaying()); }).observe(document.querySelector('.hear'));
 })();
 </script>
 </body>
