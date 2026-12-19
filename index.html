@@ -157,24 +157,28 @@ html { overflow-x: clip; }
 }
 @media (prefers-color-scheme: light) and (max-width: 700px) { .collage::after { background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255,255,255,.9) 35%, rgba(255,255,255,.4) 100%); } }
 
-/* Hear it: the real recording and what the app picked out of it, one switch apart. */
-.hear { width: min(980px, calc(100vw - 32px)); margin: 96px 0 0 50%; transform: translateX(-50%); text-align: center; }
-.hear h2 { font-size: 28px; margin: 0 0 8px; }
-.hear .sub { margin: 0 auto 24px; max-width: 560px; color: var(--muted); font-size: 17px; line-height: 1.45; }
-.hear .pic { position: relative; aspect-ratio: 4 / 1; border-radius: 14px; overflow: hidden; background: #440154; cursor: pointer; }
+/* Hear it: three real recordings, each next to what the app made of it, one switch apart. */
+.hear { width: min(1100px, calc(100vw - 32px)); margin: 96px 0 0 50%; transform: translateX(-50%); text-align: center; }
+.hear h2 { font-size: 28px; margin: 0 0 24px; }
+.hear .egs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+.hear .eg { margin: 0; display: flex; flex-direction: column; }
+.hear .pic { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #000; cursor: pointer; }
 .hear .pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .35s ease; }
 .hear .pic img.b { opacity: 0; }
-.hear.picked .pic img.b { opacity: 1; }
+.hear .eg.clean .pic img.b { opacity: 1; }
 .hear .head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: #fff; opacity: 0; pointer-events: none; }
-.hear.on .head, .hear.moved .head { opacity: .9; }
-.hear .ctl { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 18px; }
-.hear .play { width: 72px; height: 44px; border: 0; border-radius: 22px; background: #ff3b30; color: #fff; display: grid; place-items: center; cursor: pointer; }
-.hear .play svg { width: 18px; height: 18px; fill: currentColor; }
-.hear .seg { display: flex; padding: 4px; border-radius: 22px; background: rgba(120,120,128,.18); }
-.hear .seg button { height: 36px; padding: 0 18px; border: 0; border-radius: 18px; background: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.hear .eg.on .head, .hear .eg.moved .head { opacity: .9; }
+.hear .eg strong { display: block; margin-top: 12px; font-size: 17px; color: var(--text); }
+.hear .eg p { margin: 2px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.hear .ctl { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; }
+.hear .play { flex: none; width: 56px; height: 36px; border: 0; border-radius: 18px; background: #ff3b30; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.hear .play svg { width: 14px; height: 14px; fill: currentColor; }
+.hear .seg { display: flex; padding: 3px; border-radius: 18px; background: color-mix(in srgb, var(--text) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 32%, transparent); }
+.hear .seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 15px; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .hear .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .hear .play:focus-visible, .hear .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 700px) { .hear { margin-top: 72px; } .hear .pic { aspect-ratio: 3 / 1; } }
+@media (max-width: 860px) { .hear .egs { grid-template-columns: 1fr; gap: 32px; max-width: 520px; margin: 0 auto; } }
+@media (max-width: 700px) { .hear { margin-top: 72px; } }
 @media (prefers-reduced-motion: reduce) { .hear .pic img { transition: none; } }
 @keyframes tileOut { 0% { transform: none; } 35% { transform: translateZ(-70px); opacity: 1; } 100% { transform: translateZ(-70px) rotateX(90deg); opacity: .3; } }
 @keyframes tileIn { 0% { opacity: .3; transform: translateZ(-70px) rotateX(-90deg); } 60% { opacity: 1; transform: translateZ(-70px) rotateX(0); } 100% { opacity: 1; transform: none; } }
@@ -194,7 +198,7 @@ html { overflow-x: clip; }
 </section>
 <main id="what"><div class="intro split">
 <div><h2>What is it?</h2>
-<p class="lead">An advanced sound recorder with a built-in spectrogram.</p></div>
+<p class="lead">An advanced, desktop-class sound recorder with a built-in spectrogram.</p></div>
 <p class="who">Made for birders and nature recordists, musicians, audio engineers, teachers and students, and anyone working with speech. Record a sound, see it as a picture, and pick out just the part you need. Study a birdsong, see the overtones in a note, find and remove a hum, or show a class how sound works.</p>
 </div>
 <section class="uses" aria-label="What people use it for"><h2>What people use it for</h2><div class="ugrid">
@@ -205,11 +209,17 @@ html { overflow-x: clip; }
 </div></section>
 <section class="hear" aria-label="Hear it">
 <h2>Hear it</h2>
-<p class="sub">A dawn chorus in Yellowstone. One selection in SpectroGram keeps only the buzzy song.</p>
-<div class="pic" role="img" aria-label="Spectrogram of 8 seconds of a dawn chorus; with Picked out, only the buzzy song is left">
-<img class="a" src="images/dawn-original.webp" width="1600" height="400" alt=""><img class="b" src="images/dawn-picked.webp" width="1600" height="400" alt=""><span class="head"></span></div>
-<div class="ctl"><button class="play" type="button" aria-label="Play"></button><div class="seg"><button type="button" aria-pressed="true" data-k="a">Original</button><button type="button" aria-pressed="false" data-k="b">Picked out</button></div></div>
-<audio class="a" src="audio/dawn-original.mp4" preload="auto" loop></audio><audio class="b" src="audio/dawn-picked.mp4" preload="auto" loop muted></audio>
+<div class="egs">
+<figure class="eg" data-k="dawn"><div class="pic" role="img" aria-label="Spectrogram of a dawn chorus; picked out, only the buzzy song is left"><img class="a" src="images/hear-dawn-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-dawn-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
+<strong>Birds</strong><p>Pick one bird out of a dawn chorus in Yellowstone.</p>
+<div class="ctl"><button class="play" type="button" aria-label="Play birds"></button><div class="seg"><button type="button" aria-pressed="true" data-v="a">Original</button><button type="button" aria-pressed="false" data-v="b">Picked out</button></div></div></figure>
+<figure class="eg" data-k="train"><div class="pic" role="img" aria-label="Spectrogram of a train with a steady whine and four wheel clicks; picked out, only the four clicks are left"><img class="a" src="images/hear-train-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-train-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
+<strong>Machines</strong><p>Mark each wheel click as a train crosses a rail joint.</p>
+<div class="ctl"><button class="play" type="button" aria-label="Play machines"></button><div class="seg"><button type="button" aria-pressed="true" data-v="a">Original</button><button type="button" aria-pressed="false" data-v="b">Picked out</button></div></div></figure>
+<figure class="eg" data-k="voice"><div class="pic" role="img" aria-label="Spectrogram of Apollo 11 radio speech under static; cleaned, the static is much quieter"><img class="a" src="images/hear-voice-original.webp" width="1200" height="600" alt=""><img class="b" src="images/hear-voice-clean.webp" width="1200" height="600" alt=""><span class="head"></span></div>
+<strong>Speech</strong><p>Turn down the radio static on Apollo 11’s launch day.</p>
+<div class="ctl"><button class="play" type="button" aria-label="Play speech"></button><div class="seg"><button type="button" aria-pressed="true" data-v="a">Original</button><button type="button" aria-pressed="false" data-v="b">Cleaned</button></div></div></figure>
+</div>
 </section>
 <div class="tour"><div class="rows cycle">
 <section class="r"><figure class="shot"><div class="device"><div class="slides"><div class="track"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="Isolate any sound"><img src="images/slides-v2/find-meadowlark.jpg" width="2622" height="1206" alt="Find More Like This"><img src="images/slides-v2/isolate-dawn.jpg" width="2622" height="1206" alt="" aria-hidden="true"></div></div><img class="bezel" src="images/bezel/iphone-landscape.webp" alt=""></div></figure><div><h2>Pick out a sound</h2><div class="caps"><p><strong>Isolate any sound</strong>Select it on the spectrogram, then play or export it on its own.</p><p hidden><strong>Find More Like This</strong>Mark one sound and the app finds others like it. You choose which to keep.</p></div><div class="dots"><button type="button" aria-label="Isolate any sound" aria-current="true"></button><button type="button" aria-label="Find More Like This"></button></div></div></section>
@@ -236,7 +246,7 @@ html { overflow-x: clip; }
 <p class="promise"><span>Free<br>Forever</span></p>
 <section class="usual" aria-label="None of the usual"><h2>None of the usual.</h2><ul><li><strong>Ads?</strong><span>No.</span></li><li><strong>Paywalls?</strong><span>No.</span></li><li><strong>Subscriptions?</strong><span>No.</span></li><li><strong>Accounts?</strong><span>No.</span></li><li><strong>Watermarks?</strong><span>No.</span></li><li><strong>Export limits?</strong><span>No.</span></li></ul></section>
 <p class="get"><span class="badge">Coming soon to the App Store</span></p>
-<p class="foot">* Not available on all devices. <a href="support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 Mission Control audio from NASA. The opening collage also uses public-domain and CC0 recordings from NASA, the National Park Service, Musopen and Wikimedia Commons.</p>
+<p class="foot">* Not available on all devices. <a href="support/#depends">Learn more</a>.<br>Example recordings: birds from the National Park Service; Apollo 11 audio from NASA; the train from Wikimedia Commons (CC0). The opening collage also uses public-domain and CC0 recordings from NASA, the National Park Service, Musopen and Wikimedia Commons.</p>
 </main>
 <footer>
   <a href="./">SpectroGram Studio</a><a href="#what">What is it?</a><a href="privacy/">Privacy Policy</a><a href="support/">Support</a>
@@ -354,28 +364,54 @@ if (fill && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 })();
 </script>
 <script>
-// Hear it: both clips play together, one muted, so switching is instant and stays in time.
+// Hear it: each card's two clips are decoded once and played together through Web Audio, one of
+// them silent, so the switch is instant and stays in time (two <audio> elements drifted, and
+// iPhone Safari plays only one at a time). One card plays at a time.
 (() => {
-  const box = document.querySelector('.hear'); if (!box) return;
-  const A = box.querySelector('audio.a'), B = box.querySelector('audio.b'), play = box.querySelector('.play'), head = box.querySelector('.head'), pic = box.querySelector('.pic');
+  const cards = [...document.querySelectorAll('.hear .eg')]; if (!cards.length) return;
   const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2v7.6c0 .5.5.8.9.5l5.6-3.8a.6.6 0 0 0 0-1L3.1.7c-.4-.3-.9 0-.9.5z"/></svg>';
   const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6"/></svg>';
-  let on = false, raf = 0;
-  const face = () => { play.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? 'Pause' : 'Play'); box.classList.toggle('on', on); };
-  const tick = () => { if (A.duration) head.style.left = (A.currentTime / A.duration * 100) + '%'; if (Math.abs(B.currentTime - A.currentTime) > 0.06) B.currentTime = A.currentTime; if (on) raf = requestAnimationFrame(tick); };
-  const start = async () => { B.currentTime = A.currentTime; try { await Promise.all([A.play(), B.play()]); on = true; face(); tick(); } catch (e) { on = false; face(); } };
-  const stop = () => { A.pause(); B.pause(); on = false; cancelAnimationFrame(raf); face(); };
-  play.addEventListener('click', () => on ? stop() : start());
-  box.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-    const picked = b.dataset.k === 'b';
-    box.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    box.classList.toggle('picked', picked); A.muted = picked; B.muted = !picked;
-  }));
-  // A click on the picture moves the playhead there.
-  pic.addEventListener('click', e => { if (!A.duration) return; const r = pic.getBoundingClientRect(); A.currentTime = B.currentTime = (e.clientX - r.left) / r.width * A.duration; box.classList.add('moved'); tick(); if (!on) start(); });
-  // Leaving the section stops it.
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && on) stop(); }).observe(box);
-  face();
+  let ctx = null, current = null;
+  const decode = url => fetch(url).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)));
+  cards.forEach(card => {
+    const k = card.dataset.k, play = card.querySelector('.play'), head = card.querySelector('.head'), pic = card.querySelector('.pic');
+    const label = play.getAttribute('aria-label');
+    let bufs = null, nodes = null, startAt = 0, offset = 0, clean = false, raf = 0;
+    const face = on => { play.innerHTML = on ? PAUSE : PLAY; play.setAttribute('aria-label', on ? label.replace('Play', 'Pause') : label); card.classList.toggle('on', on); };
+    const dur = () => bufs ? bufs[0].duration : 1;
+    const pos = () => nodes ? (offset + ctx.currentTime - startAt) % dur() : offset;
+    const tick = () => { head.style.left = (pos() / dur() * 100) + '%'; if (nodes) raf = requestAnimationFrame(tick); };
+    const stop = () => { if (!nodes) return; offset = pos(); nodes.forEach(n => { try { n.src.stop(); } catch (e) {} }); nodes = null; cancelAnimationFrame(raf); face(false); if (current === card) current = null; };
+    const start = async () => {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (current && current !== card) current.stopPlaying();
+      play.disabled = true;
+      try { bufs = bufs || await Promise.all([decode(`audio/${k}-original.mp4`), decode(`audio/${k}-clean.mp4`)]); }
+      finally { play.disabled = false; }
+      nodes = bufs.map((buf, i) => {
+        const src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = buf; src.loop = true; g.gain.value = (i === 1) === clean ? 1 : 0;
+        src.connect(g).connect(ctx.destination); return { src, g };
+      });
+      startAt = ctx.currentTime + 0.03;
+      nodes.forEach(n => n.src.start(startAt, offset % dur()));
+      current = card; face(true); tick();
+    };
+    card.stopPlaying = stop;
+    play.addEventListener('click', () => nodes ? stop() : start());
+    card.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+      clean = b.dataset.v === 'b';
+      card.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      card.classList.toggle('clean', clean);
+      if (nodes) nodes.forEach((n, i) => n.g.gain.setTargetAtTime((i === 1) === clean ? 1 : 0, ctx.currentTime, 0.015));
+    }));
+    // A click on the picture moves the playhead there and plays from it.
+    pic.addEventListener('click', e => { const r = pic.getBoundingClientRect(); const was = !!nodes; stop(); offset = (e.clientX - r.left) / r.width * dur(); card.classList.add('moved'); tick(); start(); });
+    face(false);
+  });
+  // Leaving the section stops whatever plays.
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && current) current.stopPlaying(); }).observe(document.querySelector('.hear'));
 })();
 </script>
 </body>
